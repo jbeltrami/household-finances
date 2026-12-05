@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getPersonalSpaceId } from "@/helpers/spaces";
 import { monthUrl, settingsCategoriesUrl } from "@/helpers/paths";
+import { todayParts } from "@/helpers/date";
 import Card from "@/components/Card";
 import { Tags, ChevronRight } from "lucide-react";
 import RenameSpaceForm from "./_components/RenameSpaceForm";
@@ -28,8 +29,8 @@ export default async function SpaceSettingsPage() {
   } = await supabase.auth.getUser();
   if (!user || space.created_by !== user.id) notFound();
 
-  const now = new Date();
-  const backHref = monthUrl(now.getFullYear(), now.getMonth() + 1);
+  const today = todayParts();
+  const backHref = monthUrl(today.year, today.month);
 
   // Absence of a row = enabled (default-on behavior). The toggle
   // creates the row on first interaction.

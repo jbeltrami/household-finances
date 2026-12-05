@@ -2,6 +2,8 @@
 // src/helpers/ledger.ts; lock helpers in src/helpers/lock.ts; pure
 // date utilities in src/helpers/date.ts.
 
+import { addMonthsYm, currentYearMonth } from "@/helpers/date";
+
 export type YearMonth = { year: number; month: number };
 
 // Capitalize the first character of a string. Used for dropdown labels
@@ -36,10 +38,10 @@ export function buildMonthOptions(
 
   existing.forEach((em) => add(em.year, em.month));
 
-  const now = new Date();
+  const current = currentYearMonth();
   for (let i = 0; i < 6; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    add(d.getFullYear(), d.getMonth() + 1);
+    const [y, m] = addMonthsYm(current, i).split("-").map(Number);
+    add(y, m);
   }
 
   add(currentView.year, currentView.month);

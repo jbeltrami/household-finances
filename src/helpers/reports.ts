@@ -297,6 +297,7 @@ export async function performReportGeneration(
       year,
       month,
       storage_path: path,
+      // eslint-disable-next-line no-restricted-syntax -- an instant, not a calendar day
       generated_at: new Date().toISOString(),
     },
     { onConflict: "space_id,year,month" }

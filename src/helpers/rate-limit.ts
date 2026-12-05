@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendTimesSince } from "./email-log";
+import { HOUSEHOLD_TIME_ZONE } from "./date";
 
 // How much mail a person may send by hand.
 //
@@ -58,7 +59,7 @@ export function checkSendWindow(
 const retryFormatter = new Intl.DateTimeFormat("pt-BR", {
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "America/Sao_Paulo",
+  timeZone: HOUSEHOLD_TIME_ZONE,
 });
 
 export function formatRetryAt(at: Date): string {

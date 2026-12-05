@@ -98,7 +98,8 @@ An Obrigação whose date has passed while it is still unpaid. A Despesa can
 never be Vencida — it records money that already went, so it has no due date to
 miss. Being Vencida is the app's single urgency signal: it reddens the day's dot
 in the calendar, it is what _Saldo até o momento_ treats as already gone, and it
-is what an Aviso reports.
+is what an Aviso reports. Days turn over at midnight in São Paulo, for every
+user: "today", and so whether something is Vencida, is the São Paulo date.
 _Avoid_: Atrasada, em atraso, late, past-due
 
 **Aviso** (code: _alert_):

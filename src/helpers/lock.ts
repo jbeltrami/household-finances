@@ -12,7 +12,7 @@
 //       defense in depth against edits to past months.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { parseYearMonthFromYmd } from "./date";
+import { parseYearMonthFromYmd, todayParts } from "./date";
 import type { EditCheckResult } from "./types";
 
 export function isMonthLocked(args: {
@@ -22,9 +22,7 @@ export function isMonthLocked(args: {
 }): boolean {
   if (args.hasUnlock) return false;
 
-  const now = new Date();
-  const currentYear = now.getFullYear();
-  const currentMonth = now.getMonth() + 1;
+  const { year: currentYear, month: currentMonth } = todayParts();
 
   if (args.year < currentYear) return true;
   if (args.year === currentYear && args.month < currentMonth) return true;

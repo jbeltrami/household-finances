@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getPersonalSpaceId } from "@/helpers/spaces";
 import { monthUrl } from "@/helpers/paths";
+import { addMonthsYm, todayParts, yearMonthKey } from "@/helpers/date";
 import { brlFormatter } from "@/helpers/format";
 import {
   DEFAULT_IDEAL_SETTINGS,
@@ -38,13 +39,10 @@ export default async function InsightsPage({ searchParams }: Props) {
   // Averages run over COMPLETE months only, so the window ends at last
   // month (the current month is still in progress and would skew the
   // average downward).
-  const now = new Date();
-  let endYear = now.getFullYear();
-  let endMonth = now.getMonth(); // 0-based "current" == 1-based "previous"
-  if (endMonth === 0) {
-    endMonth = 12;
-    endYear -= 1;
-  }
+  const today = todayParts();
+  const [endYear, endMonth] = addMonthsYm(yearMonthKey(today.year, today.month), -1)
+    .split("-")
+    .map(Number);
 
   // Settings row may be absent — that means "use defaults".
   const { data: row } = await supabase
@@ -75,7 +73,7 @@ export default async function InsightsPage({ searchParams }: Props) {
 
   const insights = computeInsights(averages, settings);
 
-  const backHref = monthUrl(now.getFullYear(), now.getMonth() + 1);
+  const backHref = monthUrl(today.year, today.month);
   const hasData = averages.monthsUsed > 0;
 
   return (

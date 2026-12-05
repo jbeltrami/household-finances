@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { getPersonalSpaceId } from "@/helpers/spaces";
 import { monthUrl } from "@/helpers/paths";
+import { todayParts } from "@/helpers/date";
 import SidebarNav from "./SidebarNav";
 
 function getInitials(name: string): string {
@@ -40,8 +41,8 @@ export default async function Sidebar() {
   // "/" is now the public marketing homepage, so the brand and "Mês Atual"
   // links must target the current month directly instead of relying on a
   // proxy redirect from "/".
-  const now = new Date();
-  const monthHref = monthUrl(now.getFullYear(), now.getMonth() + 1);
+  const today = todayParts();
+  const monthHref = monthUrl(today.year, today.month);
 
   return (
     <SidebarNav

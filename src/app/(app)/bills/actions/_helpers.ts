@@ -2,6 +2,7 @@
 // file — exports synchronous utilities and types.
 
 import { isIconKey } from "@/lib/icons/registry";
+import { todayParts } from "@/helpers/date";
 
 // Postgres error code for unique_violation (our partial unique index
 // on active template names).
@@ -130,13 +131,9 @@ export function parseTemplateFields(formData: FormData): TemplateFields {
 // or after today. Sets the phase for biweekly billing — all future/
 // past biweekly dates are computed in 14-day steps from this anchor.
 export function computeBiweeklyAnchor(dayOfWeek: number): string {
-  const today = new Date();
-  let daysUntil = dayOfWeek - today.getDay();
-  if (daysUntil < 0) daysUntil += 7;
-  const target = new Date(today);
-  target.setDate(target.getDate() + daysUntil);
-  const yyyy = String(target.getFullYear()).padStart(4, "0");
-  const mm = String(target.getMonth() + 1).padStart(2, "0");
-  const dd = String(target.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
+  const { year, month, day } = todayParts();
+  const today = new Date(Date.UTC(year, month - 1, day));
+  const daysUntil = (dayOfWeek - today.getUTCDay() + 7) % 7;
+  today.setUTCDate(day + daysUntil);
+  return today.toISOString().slice(0, 10);
 }

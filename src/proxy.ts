@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { monthUrl } from "@/helpers/paths";
+import { todayParts } from "@/helpers/date";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -54,9 +55,9 @@ export async function proxy(request: NextRequest) {
   // If user is logged in and on the login page, redirect to current month.
   // (The marketing pages stay viewable while signed in — only /login bounces.)
   if (user && isLoginPage) {
-    const now = new Date();
+    const today = todayParts();
     const url = request.nextUrl.clone();
-    url.pathname = monthUrl(now.getFullYear(), now.getMonth() + 1);
+    url.pathname = monthUrl(today.year, today.month);
     return NextResponse.redirect(url);
   }
 

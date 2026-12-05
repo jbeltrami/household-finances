@@ -7,6 +7,7 @@ import { getCategorySpendForYear } from "@/helpers/category-reports";
 import CategorySpendRow from "./_components/CategorySpendRow/CategorySpendRow";
 import { createClient } from "@/lib/supabase/server";
 import { getPersonalSpaceId } from "@/helpers/spaces";
+import { todayParts } from "@/helpers/date";
 
 type SearchParams = Promise<{ year?: string }>;
 
@@ -33,7 +34,7 @@ export default async function CategoryReportPage({
   if (!spaceId) notFound();
 
   const { year: yearRaw } = await searchParams;
-  const currentYear = new Date().getFullYear();
+  const currentYear = todayParts().year;
   const year = parseYear(yearRaw, currentYear);
 
   const summaries = await getCategorySpendForYear(supabase, spaceId, year);

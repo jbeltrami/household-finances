@@ -22,6 +22,33 @@ const eslintConfig = defineConfig([
   {
     settings: { react: { version: reactVersion } },
   },
+  // Days turn over at midnight in São Paulo, not on the process's clock, so
+  // "now" as a calendar day is read only in src/helpers/date.ts. A real
+  // instant (a send timestamp, generated_at) disables this line with a reason.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/helpers/date.ts", "**/__tests__/**"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message:
+            "A calendar day comes from todayYmd, todayParts or currentYearMonth in @/helpers/date.",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.name='Date'][callee.property.name='now']",
+          message:
+            "A calendar day comes from todayYmd, todayParts or currentYearMonth in @/helpers/date.",
+        },
+        {
+          selector: "Literal[value='America/Sao_Paulo']",
+          message: "Use HOUSEHOLD_TIME_ZONE from @/helpers/date.",
+        },
+      ],
+    },
+  },
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",

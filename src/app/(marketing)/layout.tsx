@@ -1,6 +1,7 @@
 import { Fraunces } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
 import { monthUrl } from "@/helpers/paths";
+import { todayParts } from "@/helpers/date";
 import MarketingHeader from "./_components/MarketingHeader/MarketingHeader";
 import Footer from "./_components/Footer/Footer";
 
@@ -26,8 +27,8 @@ export default async function MarketingLayout({
     data: { user },
   } = await supabase.auth.getUser();
 
-  const now = new Date();
-  const appUrl = monthUrl(now.getFullYear(), now.getMonth() + 1);
+  const today = todayParts();
+  const appUrl = monthUrl(today.year, today.month);
 
   return (
     <div className={`${fraunces.variable} flex min-h-screen flex-col`}>

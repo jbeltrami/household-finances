@@ -131,6 +131,7 @@ export async function sendOverdueAlertForCurrentUser(
 
   // Checked before the month is hydrated: a refused send should cost nothing,
   // and it must not consume allowance it was never granted.
+  // eslint-disable-next-line no-restricted-syntax -- the rate window counts instants
   const verdict = await manualSendVerdict(admin, spaceId, new Date());
   if (!verdict.allowed) {
     return {

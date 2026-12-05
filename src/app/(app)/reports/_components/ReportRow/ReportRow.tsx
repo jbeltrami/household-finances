@@ -7,7 +7,7 @@ import {
   generateReport,
   sendMonthlyReportEmail,
 } from "../../actions";
-import { formatMonthLabel } from "@/helpers/date";
+import { formatMonthLabel, HOUSEHOLD_TIME_ZONE } from "@/helpers/date";
 import type { ReportListRow } from "../../_types";
 
 type Props = {
@@ -20,7 +20,7 @@ const dateTimeFormatter = new Intl.DateTimeFormat("pt-BR", {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "America/Sao_Paulo",
+  timeZone: HOUSEHOLD_TIME_ZONE,
 });
 
 export default function ReportRow({ row }: Props) {

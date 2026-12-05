@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { monthUrl } from "@/helpers/paths";
+import { todayParts } from "@/helpers/date";
 import Hero from "./_components/Hero/Hero";
 import FeatureGrid from "./_components/FeatureGrid/FeatureGrid";
 
@@ -11,8 +12,8 @@ export default async function HomePage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const now = new Date();
-  const ctaHref = user ? monthUrl(now.getFullYear(), now.getMonth() + 1) : "/login";
+  const today = todayParts();
+  const ctaHref = user ? monthUrl(today.year, today.month) : "/login";
   const ctaLabel = user ? "Ir para o app" : "Começar com o Google";
 
   return (

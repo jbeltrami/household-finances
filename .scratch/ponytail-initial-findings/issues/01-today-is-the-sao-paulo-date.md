@@ -24,7 +24,7 @@ The glossary already records the rule under Vencida in `CONTEXT.md`.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] With the clock pinned at an instant that is 1 December in UTC but still
       30 November in São Paulo, "today" is the 30th, the current month is

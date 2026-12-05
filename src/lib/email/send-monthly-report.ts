@@ -90,6 +90,7 @@ export async function sendMonthlyReportForId(
 
   const { error: updateError } = await admin
     .from("monthly_reports")
+    // eslint-disable-next-line no-restricted-syntax -- an instant, not a calendar day
     .update({ sent_at: new Date().toISOString() })
     .eq("id", reportId);
   if (updateError) {
@@ -140,6 +141,7 @@ export async function sendMonthlyReportForCurrentUser(
 
   // The same shared allowance the Aviso button draws on: what is being
   // protected is the mail account, not either feature.
+  // eslint-disable-next-line no-restricted-syntax -- the rate window counts instants
   const verdict = await manualSendVerdict(admin, report.space_id, new Date());
   if (!verdict.allowed) {
     throw new Error(

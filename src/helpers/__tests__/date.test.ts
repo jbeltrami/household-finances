@@ -1,5 +1,61 @@
-import { describe, expect, it } from "vitest";
-import { formatDayLabel, formatRangeLabel, previousYmd } from "../date";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  currentYearMonth,
+  formatDayLabel,
+  formatRangeLabel,
+  previousYmd,
+  todayYmd,
+} from "../date";
+import { isMonthLocked } from "../lock";
+import { computeBiweeklyAnchor } from "@/app/(app)/bills/actions/_helpers";
+
+// The suite runs in UTC (vitest.config.ts), so these fail if a helper reads
+// the process's clock instead of São Paulo's.
+describe("today is the São Paulo date", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  describe("at 22:30 on 30 November in São Paulo (already 1 December in UTC)", () => {
+    beforeEach(() => vi.setSystemTime(new Date("2026-12-01T01:30:00Z")));
+
+    it("today is the 30th", () => {
+      expect(todayYmd()).toBe("2026-11-30");
+    });
+
+    it("the current month is November", () => {
+      expect(currentYearMonth()).toBe("2026-11");
+    });
+
+    it("November is not locked", () => {
+      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(false);
+    });
+
+    // Monday the 30th, not the Monday after UTC's Tuesday.
+    it("a biweekly Conta on Mondays anchors on today", () => {
+      expect(computeBiweeklyAnchor(1)).toBe("2026-11-30");
+    });
+  });
+
+  describe("just after midnight on 1 December in São Paulo", () => {
+    beforeEach(() => vi.setSystemTime(new Date("2026-12-01T03:00:30Z")));
+
+    it("today is the 1st", () => {
+      expect(todayYmd()).toBe("2026-12-01");
+    });
+
+    it("the current month is December", () => {
+      expect(currentYearMonth()).toBe("2026-12");
+    });
+
+    it("November is locked", () => {
+      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(true);
+    });
+
+    it("a biweekly Conta on Mondays anchors on the next Monday", () => {
+      expect(computeBiweeklyAnchor(1)).toBe("2026-12-07");
+    });
+  });
+});
 
 describe("previousYmd", () => {
   it("steps back a day inside a month", () => {

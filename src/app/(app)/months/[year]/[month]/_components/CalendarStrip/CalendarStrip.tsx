@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { monthUrl } from "@/helpers/paths";
-import { formatMonthLabel } from "@/helpers/date";
+import { formatMonthLabel, todayParts } from "@/helpers/date";
 import { isInRange, type DayRange } from "@/helpers/day-range";
 import Card from "@/components/Card";
 import {
@@ -55,8 +55,8 @@ export default function CalendarStrip({
   const daysWithIncomeSet = new Set(daysWithIncome);
   const daysWithExpensesSet = new Set(daysWithExpenses);
 
-  const now = new Date();
-  const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+  const today = todayParts();
+  const todayKey = `${today.year}-${today.month}-${today.day}`;
 
   const currentValue = `${year}-${String(month).padStart(2, "0")}`;
 

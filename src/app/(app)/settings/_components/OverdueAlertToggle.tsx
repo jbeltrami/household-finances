@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import Card from "@/components/Card";
+import { HOUSEHOLD_TIME_ZONE } from "@/helpers/date";
 import { sendTestAlert, setOverdueAlertEnabled } from "../actions";
 import type { TestAlertResult } from "../_types";
 
@@ -19,7 +20,7 @@ const lastSentFormatter = new Intl.DateTimeFormat("pt-BR", {
   year: "numeric",
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "America/Sao_Paulo",
+  timeZone: HOUSEHOLD_TIME_ZONE,
 });
 
 export default function OverdueAlertToggle({

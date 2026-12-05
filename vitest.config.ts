@@ -13,5 +13,8 @@ export default defineConfig({
   },
   test: {
     include: ["src/**/*.test.{ts,tsx}"],
+    // Vercel runs in UTC, 21:00 the day before in São Paulo. Pinning the suite
+    // to it keeps a local-clock bug red on a machine set to São Paulo.
+    env: { TZ: "UTC" },
   },
 });

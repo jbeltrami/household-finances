@@ -4,6 +4,7 @@ import { useState } from "react";
 import IconPicker from "@/components/IconPicker/IconPicker";
 import CurrencyInput from "@/components/CurrencyInput/CurrencyInput";
 import type { CategoryRow } from "@/helpers/taxonomy";
+import { currentYearMonth } from "@/helpers/date";
 import CategorySelect from "@/components/CategorySelect/CategorySelect";
 
 const DAY_OPTIONS = [
@@ -15,15 +16,6 @@ const DAY_OPTIONS = [
   { value: "5", label: "Sex" },
   { value: "6", label: "Sáb" },
 ];
-
-// Default start for an installment — the current month, in YYYY-MM form
-// so it flows straight into <input type="month">.
-function currentMonthValue(): string {
-  const now = new Date();
-  return `${String(now.getFullYear()).padStart(4, "0")}-${String(
-    now.getMonth() + 1
-  ).padStart(2, "0")}`;
-}
 
 export type BillTemplateFieldDefaults = {
   name?: string;
@@ -54,7 +46,7 @@ export default function BillTemplateFields({ defaults, categories }: Props) {
   );
 
   const installmentsStartDefault =
-    defaults?.installmentsStartMonth?.slice(0, 7) ?? currentMonthValue();
+    defaults?.installmentsStartMonth?.slice(0, 7) ?? currentYearMonth();
 
   return (
     <>

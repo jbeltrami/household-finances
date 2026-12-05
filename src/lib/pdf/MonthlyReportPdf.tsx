@@ -7,7 +7,7 @@ import {
   renderToBuffer,
 } from "@react-pdf/renderer";
 import { brlFormatter, dateFormatter } from "@/helpers/format";
-import { formatMonthLabel } from "@/helpers/date";
+import { formatMonthLabel, HOUSEHOLD_TIME_ZONE } from "@/helpers/date";
 import type {
   MonthlyReportData,
   ReportEntryRow,
@@ -279,7 +279,7 @@ function MonthlyReportPdf({ data, generatedAt }: Props) {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    timeZone: "America/Sao_Paulo",
+    timeZone: HOUSEHOLD_TIME_ZONE,
   }).format(generatedAt);
 
   return (
@@ -374,6 +374,7 @@ export async function renderMonthlyReportPdf(
   data: MonthlyReportData
 ): Promise<Buffer> {
   return renderToBuffer(
+    // eslint-disable-next-line no-restricted-syntax -- an instant, not a calendar day
     <MonthlyReportPdf data={data} generatedAt={new Date()} />
   );
 }

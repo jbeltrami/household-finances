@@ -1,24 +1,38 @@
 import type { DayRange } from "./day-range";
 
-// Today's date as a "YYYY-MM-DD" string in the server's local timezone.
-// Used for string-comparison against Postgres `date` columns (which come
-// back as "YYYY-MM-DD") without going through Date parsing and its
-// timezone traps.
+// The household's only time zone: days turn over at midnight in São Paulo,
+// for every user, on the server and in the browser alike.
+export const HOUSEHOLD_TIME_ZONE = "America/Sao_Paulo";
+
+const householdDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: HOUSEHOLD_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+// Today's date as a "YYYY-MM-DD" string in São Paulo, not the process's
+// local clock. Used for string-comparison against Postgres `date` columns
+// (which come back as "YYYY-MM-DD") without going through Date parsing and
+// its timezone traps.
 export function todayYmd(): string {
-  const now = new Date();
-  const yyyy = String(now.getFullYear()).padStart(4, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  const dd = String(now.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
+  // Parts, not format(): a locale's layout has changed under browsers before.
+  const parts = Object.fromEntries(
+    householdDate.formatToParts(new Date()).map((p) => [p.type, p.value])
+  );
+  return `${parts.year}-${parts.month}-${parts.day}`;
 }
 
-// Current year and month as a "YYYY-MM" string, matching the value
-// format of a native <input type="month"> control.
+// Today in São Paulo as numbers, for building URLs and month lists.
+export function todayParts(): { year: number; month: number; day: number } {
+  const [year, month, day] = todayYmd().split("-").map(Number);
+  return { year, month, day };
+}
+
+// Current São Paulo year and month as a "YYYY-MM" string, matching the
+// value format of a native <input type="month"> control.
 export function currentYearMonth(): string {
-  const now = new Date();
-  const yyyy = String(now.getFullYear()).padStart(4, "0");
-  const mm = String(now.getMonth() + 1).padStart(2, "0");
-  return `${yyyy}-${mm}`;
+  return todayYmd().slice(0, 7);
 }
 
 // Format a local Date as "YYYY-MM-DD" without going through UTC.
