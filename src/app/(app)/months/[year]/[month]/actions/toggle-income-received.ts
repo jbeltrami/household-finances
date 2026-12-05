@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkIncomeEntryEditable } from "@/helpers/lock";
+import { plainFailure } from "@/lib/supabase/errors";
 
 export async function toggleIncomeReceived(
   entryId: string,
@@ -25,7 +26,8 @@ export async function toggleIncomeReceived(
     .update({ received: newReceived })
     .eq("id", entryId);
 
-  if (error) throw new Error(`Falha ao atualizar a receita: ${error.message}`);
+  if (error)
+    throw new Error(plainFailure("Falha ao atualizar a receita", error));
 
   revalidatePath(monthUrl(check.year, check.month));
 }

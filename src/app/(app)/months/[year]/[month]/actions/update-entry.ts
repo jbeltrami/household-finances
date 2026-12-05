@@ -6,7 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkEntryEditable } from "@/helpers/lock";
 import { isIconKey } from "@/lib/icons/registry";
-import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
+import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Update an existing entry row. Covers renames, icon changes, Categoria
@@ -86,7 +86,7 @@ export async function updateEntry(
       return { error: "Categoria inválida" };
     }
     if (error)
-      return { error: `Falha ao atualizar o lançamento: ${error.message}` };
+      return { error: plainFailure("Falha ao atualizar o lançamento", error) };
 
     revalidatePath(monthUrl(check.year, check.month));
     return { error: null };

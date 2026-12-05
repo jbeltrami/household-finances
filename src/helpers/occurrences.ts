@@ -16,6 +16,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { checkDateEditable, checkEntryEditable } from "./lock";
 import { requireSession } from "./session";
 import type { EntryMutationTarget } from "./types";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // The fields a mutation can set on an occurrence. Everything else about the
 // row — its name, currency and, when it is being created, its amount — comes
@@ -55,7 +56,7 @@ export async function writeOccurrence(
     if (error) {
       return {
         ok: false,
-        error: `Falha ao salvar o lançamento: ${error.message}`,
+        error: plainFailure("Falha ao salvar o lançamento", error),
       };
     }
 
@@ -111,7 +112,7 @@ export async function writeOccurrence(
   if (error) {
     return {
       ok: false,
-      error: `Falha ao salvar o lançamento: ${error.message}`,
+      error: plainFailure("Falha ao salvar o lançamento", error),
     };
   }
 

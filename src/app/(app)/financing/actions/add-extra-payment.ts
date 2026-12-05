@@ -7,7 +7,7 @@ import { checkDateEditable } from "@/helpers/lock";
 import { parseYearMonthFromYmd } from "@/helpers/date";
 import { financingDetailUrl, monthUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
+import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 
 export async function addExtraPayment(
   prevState: FormState,
@@ -58,7 +58,7 @@ export async function addExtraPayment(
       return { error: "Financiamento não encontrado" };
     }
     if (error) {
-      return { error: `Falha ao registrar a amortização: ${error.message}` };
+      return { error: plainFailure("Falha ao registrar a amortização", error) };
     }
 
     revalidatePath(financingDetailUrl(financingId));

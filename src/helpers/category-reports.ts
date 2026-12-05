@@ -35,6 +35,7 @@ import type { ResolvedCategory } from "./types";
 import { resolveCategoryId } from "./ledger";
 import { getCategories } from "./taxonomy";
 import { getFinancingSpendForRange } from "./financing";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // One contributing row, kept so the report can show what makes a total up
 // rather than only asserting it. `kind` is the Conta/Despesa distinction the
@@ -204,7 +205,7 @@ export async function getCategorySpendForRange(
   ]);
 
   if (error) {
-    throw new Error(`Falha ao agregar categorias: ${error.message}`);
+    throw new Error(plainFailure("Falha ao agregar categorias", error));
   }
 
   // `kind` is derived here, at the boundary, rather than inside the fold:

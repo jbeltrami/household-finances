@@ -20,7 +20,8 @@ are enforced by `eslint.config.mjs`, and a reviewer can leave those to it.
 - Names, UI copy and test names use the terms in `CONTEXT.md`. Code uses the
   entry's `code:` name (an Aviso is `alert` in code). Flag every _Avoid_ word.
 - The UI is pt-BR only. A refusal reaches the user as a plain Portuguese
-  message, never a raw database error.
+  message. Lint keeps database wording out (`plainFailure`); flag English or
+  jargon in a message it cannot see.
 
 ## Decisions
 

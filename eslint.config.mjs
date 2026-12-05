@@ -25,6 +25,7 @@ const eslintConfig = defineConfig([
   // Days turn over at midnight in São Paulo, not on the process's clock, so
   // "now" as a calendar day is read only in src/helpers/date.ts. A real
   // instant (a send timestamp, generated_at) disables this line with a reason.
+  // The last selector keeps database wording out of user-facing messages.
   {
     files: ["src/**/*.{ts,tsx}"],
     ignores: ["src/helpers/date.ts", "**/__tests__/**"],
@@ -45,6 +46,13 @@ const eslintConfig = defineConfig([
         {
           selector: "Literal[value='America/Sao_Paulo']",
           message: "Use HOUSEHOLD_TIME_ZONE from @/helpers/date.",
+        },
+        // A refusal reaches the user in plain Portuguese, never in the
+        // database's wording (CODING_STANDARDS.md, Vocabulary).
+        {
+          selector: "TemplateLiteral MemberExpression[property.name='message']",
+          message:
+            "Return plainFailure(message, error) from @/lib/supabase/errors: it logs the cause and shows only the message.",
         },
       ],
     },

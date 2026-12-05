@@ -6,7 +6,11 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { billsUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { FOREIGN_KEY_VIOLATION, UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import {
+  FOREIGN_KEY_VIOLATION,
+  UNIQUE_VIOLATION,
+  plainFailure,
+} from "@/lib/supabase/errors";
 import { computeBiweeklyAnchor, parseTemplateFields } from "./_helpers";
 
 // Update a template. No cascade step — in the ledger model, virtual
@@ -88,7 +92,7 @@ export async function updateBillTemplate(
       if (updateError.code === UNIQUE_VIOLATION) {
         return { error: `Já existe uma conta ativa chamada "${name}"` };
       }
-      return { error: `Falha ao atualizar a conta: ${updateError.message}` };
+      return { error: plainFailure("Falha ao atualizar a conta", updateError) };
     }
 
     revalidatePath(billsUrl());

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { billsUrl } from "@/helpers/paths";
+import { plainFailure } from "@/lib/supabase/errors";
 
 export async function deactivateBillTemplate(id: string) {
   const supabase = await createClient();
@@ -16,7 +17,7 @@ export async function deactivateBillTemplate(id: string) {
     .eq("id", id);
 
   if (error) {
-    throw new Error(`Falha ao desativar a conta: ${error.message}`);
+    throw new Error(plainFailure("Falha ao desativar a conta", error));
   }
 
   revalidatePath(billsUrl());

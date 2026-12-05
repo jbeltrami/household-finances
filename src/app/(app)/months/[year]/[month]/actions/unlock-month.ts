@@ -6,6 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { isMonthLocked } from "@/helpers/lock";
 import { type FormState } from "../form-state";
+import { plainFailure } from "@/lib/supabase/errors";
 
 const MIN_REASON_LENGTH = 5;
 
@@ -52,7 +53,8 @@ export async function unlockMonth(
       { onConflict: "space_id,year,month" }
     );
 
-    if (error) return { error: `Falha ao desbloquear o mês: ${error.message}` };
+    if (error)
+      return { error: plainFailure("Falha ao desbloquear o mês", error) };
 
     revalidatePath(monthUrl(year, month));
     return { error: null };

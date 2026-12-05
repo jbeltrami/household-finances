@@ -10,6 +10,7 @@
 // income Categoria quietly appearing in a Conta picker.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { plainFailure } from "@/lib/supabase/errors";
 
 export type CategoryKind = "income" | "outflow";
 
@@ -55,7 +56,8 @@ export async function getCategories(
   if (!options?.includeInactive) query = query.eq("active", true);
 
   const { data, error } = await query;
-  if (error) throw new Error(`Falha ao carregar categorias: ${error.message}`);
+  if (error)
+    throw new Error(plainFailure("Falha ao carregar categorias", error));
 
   return ((data ?? []) as CategoryRow[]).slice().sort(byName);
 }
@@ -86,7 +88,7 @@ export async function countCategoryReferences(
         .eq("category_id", categoryId);
       if (error) {
         throw new Error(
-          `Falha ao verificar uso da categoria: ${error.message}`
+          plainFailure("Falha ao verificar uso da categoria", error)
         );
       }
       return count ?? 0;
@@ -116,7 +118,8 @@ export async function getPayers(
   if (!options?.includeInactive) query = query.eq("active", true);
 
   const { data, error } = await query;
-  if (error) throw new Error(`Falha ao carregar pagadores: ${error.message}`);
+  if (error)
+    throw new Error(plainFailure("Falha ao carregar pagadores", error));
 
   return ((data ?? []) as PayerRow[])
     .slice()
@@ -137,7 +140,7 @@ export async function countPayerReferences(
     .eq("payer_id", payerId);
 
   if (error) {
-    throw new Error(`Falha ao verificar uso do pagador: ${error.message}`);
+    throw new Error(plainFailure("Falha ao verificar uso do pagador", error));
   }
   return count ?? 0;
 }
@@ -211,11 +214,13 @@ export async function getTaxonomy(
 
   if (categoriesRes.error) {
     throw new Error(
-      `Falha ao carregar categorias: ${categoriesRes.error.message}`
+      plainFailure("Falha ao carregar categorias", categoriesRes.error)
     );
   }
   if (payersRes.error) {
-    throw new Error(`Falha ao carregar pagadores: ${payersRes.error.message}`);
+    throw new Error(
+      plainFailure("Falha ao carregar pagadores", payersRes.error)
+    );
   }
 
   const categories = (categoriesRes.data ?? []) as CategoryRow[];

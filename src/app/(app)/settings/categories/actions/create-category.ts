@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { kindLabel, parseCategoryFields, parseKind } from "./_helpers";
 
 export async function createCategory(
@@ -38,7 +38,7 @@ export async function createCategory(
           error: `Já existe uma categoria ativa ${kindLabel(kind)} chamada "${name}"`,
         };
       }
-      return { error: `Falha ao criar a categoria: ${error.message}` };
+      return { error: plainFailure("Falha ao criar a categoria", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

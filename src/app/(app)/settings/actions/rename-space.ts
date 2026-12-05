@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsUrl } from "@/helpers/paths";
+import { plainFailure } from "@/lib/supabase/errors";
 
 type FormState = { error: string | null };
 
@@ -31,7 +32,7 @@ export async function renameSpace(
       .update({ name })
       .eq("id", spaceId);
 
-    if (error) return { error: `Falha ao renomear: ${error.message}` };
+    if (error) return { error: plainFailure("Falha ao renomear", error) };
 
     // Bust the layout cache so the Navbar dropdown picks up the new name.
     revalidatePath("/", "layout");

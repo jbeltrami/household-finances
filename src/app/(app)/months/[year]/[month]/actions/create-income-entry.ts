@@ -6,7 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkDateEditable } from "@/helpers/lock";
 import { todayYmd } from "@/helpers/date";
-import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
+import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Create an income entry. Routes by `expected_date`, not the viewed
@@ -76,7 +76,8 @@ export async function createIncomeEntry(
           : "Categoria inválida",
       };
     }
-    if (error) return { error: `Falha ao criar a receita: ${error.message}` };
+    if (error)
+      return { error: plainFailure("Falha ao criar a receita", error) };
 
     revalidatePath(monthUrl(viewedYear, viewedMonth));
     if (check.year !== viewedYear || check.month !== viewedMonth) {

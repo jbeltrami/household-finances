@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 
 // Deactivating retires a Pagador without touching the Receitas that point
 // at it. Reactivating can collide, because the partial unique index only
@@ -32,7 +32,7 @@ export async function setPayerActive(
             "Já existe um pagador ativo com esse nome. Renomeie um dos dois antes de reativar.",
         };
       }
-      return { error: `Falha ao salvar o pagador: ${error.message}` };
+      return { error: plainFailure("Falha ao salvar o pagador", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { plainFailure } from "@/lib/supabase/errors";
 
 const SIGNED_URL_TTL_SECONDS = 300;
 
@@ -35,7 +36,7 @@ export async function downloadReport(reportId: string): Promise<string> {
 
   if (error || !signed) {
     throw new Error(
-      `Failed to create download link: ${error?.message ?? "unknown"}`
+      plainFailure("Falha ao gerar o link de download", error ?? "no URL")
     );
   }
 

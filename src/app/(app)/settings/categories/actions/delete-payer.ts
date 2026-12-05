@@ -6,6 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { countPayerReferences } from "@/helpers/taxonomy";
 import { type FormState } from "../form-state";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // Same rule as Categorias: the FK is ON DELETE SET NULL, so deleting a
 // referenced Pagador would succeed and silently strip it off every Receita
@@ -27,7 +28,7 @@ export async function deletePayer(id: string): Promise<FormState> {
 
     const { error } = await supabase.from("payers").delete().eq("id", id);
     if (error) {
-      return { error: `Falha ao excluir o pagador: ${error.message}` };
+      return { error: plainFailure("Falha ao excluir o pagador", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

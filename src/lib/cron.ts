@@ -35,6 +35,8 @@ export async function optedInSpaceIds(
     .from("spaces")
     .select("id");
   if (spacesError) {
+    // Cron-only: becomes a 500 and a log line, never a user message.
+    // eslint-disable-next-line no-restricted-syntax
     throw new Error(`Failed to list spaces: ${spacesError.message}`);
   }
 
@@ -43,6 +45,8 @@ export async function optedInSpaceIds(
     .select("space_id")
     .eq(column, false);
   if (optedOutError) {
+    // Cron-only: becomes a 500 and a log line, never a user message.
+    // eslint-disable-next-line no-restricted-syntax
     throw new Error(`Failed to read opt-outs: ${optedOutError.message}`);
   }
 

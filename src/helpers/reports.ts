@@ -11,6 +11,7 @@ import { renderMonthlyReportPdf } from "@/lib/pdf/MonthlyReportPdf";
 import type { ResolvedEntry } from "./types";
 import { getCategories, getPayers } from "./taxonomy";
 import { incomeDisplayLabel } from "./format";
+import { plainFailure } from "@/lib/supabase/errors";
 
 const REPORTS_BUCKET = "monthly-reports";
 
@@ -286,7 +287,7 @@ export async function performReportGeneration(
       upsert: true,
     });
   if (uploadError) {
-    throw new Error(`Storage upload failed: ${uploadError.message}`);
+    throw new Error(plainFailure("Falha ao enviar o relatório", uploadError));
   }
 
   // Upsert WITHOUT sent_at — preserves any prior send timestamp on
@@ -303,7 +304,7 @@ export async function performReportGeneration(
     { onConflict: "space_id,year,month" }
   );
   if (dbError) {
-    throw new Error(`Failed to record report: ${dbError.message}`);
+    throw new Error(plainFailure("Falha ao registrar o relatório", dbError));
   }
 
   return { generated: true };

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkEntryEditable } from "@/helpers/lock";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // Delete a materialized entry. For one-offs this removes the row
 // entirely. For template exceptions (paid, overridden, skipped rows)
@@ -21,7 +22,8 @@ export async function deleteEntry(entryId: string): Promise<void> {
 
   const { error } = await supabase.from("entries").delete().eq("id", entryId);
 
-  if (error) throw new Error(`Falha ao excluir o lançamento: ${error.message}`);
+  if (error)
+    throw new Error(plainFailure("Falha ao excluir o lançamento", error));
 
   revalidatePath(monthUrl(check.year, check.month));
 }

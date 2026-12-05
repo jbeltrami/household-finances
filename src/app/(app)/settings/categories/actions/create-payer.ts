@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { parsePayerFields } from "./_helpers";
 
 export async function createPayer(
@@ -33,7 +33,7 @@ export async function createPayer(
       if (error.code === UNIQUE_VIOLATION) {
         return { error: `Já existe um pagador ativo chamado "${name}"` };
       }
-      return { error: `Falha ao criar o pagador: ${error.message}` };
+      return { error: plainFailure("Falha ao criar o pagador", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

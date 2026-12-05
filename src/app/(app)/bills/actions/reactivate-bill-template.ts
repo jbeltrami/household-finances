@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { billsUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 
 // Bring a deactivated Conta back.
 //
@@ -32,7 +32,7 @@ export async function reactivateBillTemplate(id: string): Promise<FormState> {
             "Já existe uma conta ativa com esse nome. Renomeie uma das duas antes de reativar.",
         };
       }
-      return { error: `Falha ao reativar a conta: ${error.message}` };
+      return { error: plainFailure("Falha ao reativar a conta", error) };
     }
 
     revalidatePath(billsUrl());

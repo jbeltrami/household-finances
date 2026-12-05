@@ -6,7 +6,11 @@ import { requireSession } from "@/helpers/session";
 import { checkDateEditable } from "@/helpers/lock";
 import { parseYearMonthFromYmd, todayYmd } from "@/helpers/date";
 import { financingDetailUrl, monthUrl } from "@/helpers/paths";
-import { FOREIGN_KEY_VIOLATION, UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import {
+  FOREIGN_KEY_VIOLATION,
+  UNIQUE_VIOLATION,
+  plainFailure,
+} from "@/lib/supabase/errors";
 
 // Marks/unmarks installment N of a financing as paid. Keyed by installment
 // number (stable across schedule reshaping). Toggle-style — throws on
@@ -38,7 +42,7 @@ export async function toggleInstallmentPaid(
     }
     // Already-paid (unique violation) is a no-op, not an error.
     if (error && error.code !== UNIQUE_VIOLATION) {
-      throw new Error(`Falha ao marcar a parcela: ${error.message}`);
+      throw new Error(plainFailure("Falha ao marcar a parcela", error));
     }
   } else {
     const { error } = await supabase
@@ -47,7 +51,7 @@ export async function toggleInstallmentPaid(
       .eq("financing_id", financingId)
       .eq("installment_number", installmentNumber);
     if (error) {
-      throw new Error(`Falha ao desmarcar a parcela: ${error.message}`);
+      throw new Error(plainFailure("Falha ao desmarcar a parcela", error));
     }
   }
 

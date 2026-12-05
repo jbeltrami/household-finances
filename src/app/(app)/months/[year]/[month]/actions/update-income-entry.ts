@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkIncomeEntryEditable } from "@/helpers/lock";
-import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
+import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Update income entry name and/or amount. Date edits go through a
@@ -59,7 +59,7 @@ export async function updateIncomeEntry(
       };
     }
     if (error)
-      return { error: `Falha ao atualizar a receita: ${error.message}` };
+      return { error: plainFailure("Falha ao atualizar a receita", error) };
 
     revalidatePath(monthUrl(check.year, check.month));
     return { error: null };

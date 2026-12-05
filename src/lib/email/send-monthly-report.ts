@@ -8,6 +8,7 @@ import { reportsUrl, settingsUrl } from "@/helpers/paths";
 import { formatMonthLabel } from "@/helpers/date";
 import { getFromAddress, getTransport } from "./transport";
 import { renderMonthlyReportEmail } from "./MonthlyReportEmail";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // Send (or re-send) a generated monthly report by email, for a report the
 // caller names.
@@ -42,7 +43,9 @@ export async function sendMonthlyReportForId(
     space.created_by
   );
   if (userErr || !userResp?.user) {
-    throw new Error(`Failed to look up user: ${userErr?.message ?? "no user"}`);
+    throw new Error(
+      plainFailure("Falha ao buscar o e-mail do usuário", userErr ?? "no user")
+    );
   }
 
   const userEmail = userResp.user.email;
@@ -58,7 +61,9 @@ export async function sendMonthlyReportForId(
     .from("monthly-reports")
     .download(report.storage_path);
   if (dlError || !pdfBlob) {
-    throw new Error(`Failed to fetch PDF: ${dlError?.message ?? "unknown"}`);
+    throw new Error(
+      plainFailure("Falha ao baixar o PDF do relatório", dlError ?? "empty")
+    );
   }
   const pdfBuffer = Buffer.from(await pdfBlob.arrayBuffer());
 
@@ -93,7 +98,7 @@ export async function sendMonthlyReportForId(
     .update({ sent_at: new Date().toISOString() })
     .eq("id", reportId);
   if (updateError) {
-    throw new Error(`Failed to record sent_at: ${updateError.message}`);
+    throw new Error(plainFailure("Falha ao registrar o envio", updateError));
   }
 }
 

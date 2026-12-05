@@ -6,6 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { countCategoryReferences } from "@/helpers/taxonomy";
 import { type FormState } from "../form-state";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // Permanent delete, allowed only when nothing references the Categoria.
 //
@@ -35,7 +36,7 @@ export async function deleteCategory(id: string): Promise<FormState> {
 
     const { error } = await supabase.from("categories").delete().eq("id", id);
     if (error) {
-      return { error: `Falha ao excluir a categoria: ${error.message}` };
+      return { error: plainFailure("Falha ao excluir a categoria", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

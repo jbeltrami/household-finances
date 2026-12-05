@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { insightsUrl } from "@/helpers/paths";
 import type { FormState } from "../form-state";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // Parse a percent-typed field (entered as a whole number like "20")
 // into a fraction (0.20). Returns null when missing/invalid.
@@ -68,7 +69,7 @@ export async function saveIdealBudget(
   );
 
   if (error) {
-    return { error: `Falha ao salvar os parâmetros: ${error.message}` };
+    return { error: plainFailure("Falha ao salvar os parâmetros", error) };
   }
 
   revalidatePath(insightsUrl());

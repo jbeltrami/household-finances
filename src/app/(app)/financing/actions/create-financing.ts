@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { financingUrl, financingDetailUrl } from "@/helpers/paths";
-import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
+import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 import { parseFinancingFields } from "./_helpers";
 
@@ -46,7 +46,7 @@ export async function createFinancing(
       return { error: "Categoria inválida" };
     }
     if (error) {
-      return { error: `Falha ao salvar o financiamento: ${error.message}` };
+      return { error: plainFailure("Falha ao salvar o financiamento", error) };
     }
   } catch (e) {
     return { error: e instanceof Error ? e.message : "Algo deu errado" };

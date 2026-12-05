@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { settingsUrl } from "@/helpers/paths";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // RLS (is_active_member) gates the upsert; there's no extra app-layer
 // ownership check because the only member of a personal space is its owner.
@@ -24,7 +25,7 @@ export async function setOverdueAlertEnabled(enabled: boolean): Promise<void> {
     );
 
   if (error) {
-    throw new Error(`Falha ao atualizar a configuração: ${error.message}`);
+    throw new Error(plainFailure("Falha ao atualizar a configuração", error));
   }
 
   revalidatePath(settingsUrl());

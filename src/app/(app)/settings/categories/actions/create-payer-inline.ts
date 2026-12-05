@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import type { PayerRow } from "@/helpers/taxonomy";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 
 export type CreatePayerResult = {
   error: string | null;
@@ -59,7 +59,7 @@ export async function createPayerInline(
           .eq("id", existing.id);
         if (error) {
           return {
-            error: `Falha ao reativar o pagador: ${error.message}`,
+            error: plainFailure("Falha ao reativar o pagador", error),
             payer: null,
           };
         }
@@ -84,7 +84,7 @@ export async function createPayerInline(
         };
       }
       return {
-        error: `Falha ao criar o pagador: ${error.message}`,
+        error: plainFailure("Falha ao criar o pagador", error),
         payer: null,
       };
     }

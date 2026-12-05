@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { plainFailure } from "@/lib/supabase/errors";
 
 // The record of mail this app has sent.
 //
@@ -58,7 +59,8 @@ export async function sendTimesSince(
 
   // Fail closed. An unread count is an empty count, which reads as "nothing
   // sent yet" and lifts the limit exactly when the database is unhappy.
-  if (error) throw new Error(`Failed to read send history: ${error.message}`);
+  if (error)
+    throw new Error(plainFailure("Falha ao ler o histórico de envios", error));
 
   return (data ?? []).map((r) => new Date(r.sent_at as string));
 }

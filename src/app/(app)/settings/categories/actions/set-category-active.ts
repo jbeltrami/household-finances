@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { UNIQUE_VIOLATION, plainFailure } from "@/lib/supabase/errors";
 
 // Deactivating is the normal way to retire a Categoria: it leaves every
 // row still pointing at it, so historical months keep adding up, while
@@ -37,7 +37,7 @@ export async function setCategoryActive(
             "Já existe uma categoria ativa com esse nome. Renomeie uma das duas antes de reativar.",
         };
       }
-      return { error: `Falha ao salvar a categoria: ${error.message}` };
+      return { error: plainFailure("Falha ao salvar a categoria", error) };
     }
 
     revalidatePath(settingsCategoriesUrl());

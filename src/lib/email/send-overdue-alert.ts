@@ -12,6 +12,7 @@ import { summarizeOverdue } from "@/helpers/month-summary";
 import { monthUrl, settingsUrl } from "@/helpers/paths";
 import { alertSubject, renderOverdueAlertEmail } from "./OverdueAlertEmail";
 import { getFromAddress, getTransport } from "./transport";
+import { plainFailure } from "@/lib/supabase/errors";
 
 export type AlertSendResult =
   | { sent: true; count: number; total: number }
@@ -82,7 +83,9 @@ export async function sendOverdueAlertForSpace(
     space.created_by
   );
   if (userErr || !userResp?.user) {
-    throw new Error(`Failed to look up user: ${userErr?.message ?? "no user"}`);
+    throw new Error(
+      plainFailure("Falha ao buscar o e-mail do usuário", userErr ?? "no user")
+    );
   }
 
   const userEmail = userResp.user.email;
