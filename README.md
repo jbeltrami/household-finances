@@ -66,7 +66,7 @@ For Vercel, set all of these under **Project Settings → Environment Variables*
 Migrations live in `supabase/migrations/` and apply in filename order. Either:
 
 - Paste each file's contents into Supabase **SQL Editor** in order, or
-- Run `supabase db push` if you have the Supabase CLI wired up.
+- Run `supabase db push --remote` with the Supabase CLI (v3+ pushes to the local stack without `--remote`).
 
 Current head: `0017_cap_financing_installments.sql`.
 
