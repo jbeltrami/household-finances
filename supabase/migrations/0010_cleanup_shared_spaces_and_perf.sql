@@ -28,19 +28,28 @@
 drop policy if exists "Users can view their spaces" on public.spaces;
 drop policy if exists "Users can create shared spaces" on public.spaces;
 
-drop policy if exists "Users can view members of their spaces"
-  on public.space_members;
-drop policy if exists "Creators can add themselves to their spaces"
-  on public.space_members;
-drop policy if exists "Invitees can join spaces they were invited to"
-  on public.space_members;
+-- Guarded: on a fresh replay 0006 has already dropped both tables,
+-- and `drop policy if exists ... on <missing table>` errors.
+do $$
+begin
+  if to_regclass('public.space_members') is not null then
+    drop policy if exists "Users can view members of their spaces"
+      on public.space_members;
+    drop policy if exists "Creators can add themselves to their spaces"
+      on public.space_members;
+    drop policy if exists "Invitees can join spaces they were invited to"
+      on public.space_members;
+  end if;
 
-drop policy if exists "Users can view invitations for their spaces or their email"
-  on public.invitations;
-drop policy if exists "Owners can create invitations" on public.invitations;
-drop policy if exists "Invitees can respond to their own invitations"
-  on public.invitations;
-drop policy if exists "Owners can revoke invitations" on public.invitations;
+  if to_regclass('public.invitations') is not null then
+    drop policy if exists "Users can view invitations for their spaces or their email"
+      on public.invitations;
+    drop policy if exists "Owners can create invitations" on public.invitations;
+    drop policy if exists "Invitees can respond to their own invitations"
+      on public.invitations;
+    drop policy if exists "Owners can revoke invitations" on public.invitations;
+  end if;
+end $$;
 
 drop policy if exists "Users can view templates in their spaces"
   on public.recurring_bill_templates;
