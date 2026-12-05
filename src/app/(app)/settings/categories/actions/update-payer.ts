@@ -5,7 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION, parsePayerFields } from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { parsePayerFields } from "./_helpers";
 
 // As with Categorias, a rename reaches every Receita already pointing at
 // this Pagador — rows reference it rather than copying its name.

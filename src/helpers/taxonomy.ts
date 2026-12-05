@@ -60,18 +60,6 @@ export async function getCategories(
   return ((data ?? []) as CategoryRow[]).slice().sort(byName);
 }
 
-export async function getCategoryById(
-  supabase: SupabaseClient,
-  categoryId: string
-): Promise<CategoryRow | null> {
-  const { data } = await supabase
-    .from("categories")
-    .select(CATEGORY_COLUMNS)
-    .eq("id", categoryId)
-    .maybeSingle();
-  return (data as CategoryRow) ?? null;
-}
-
 // Every table that can point at a Categoria, so "can I delete this?" is
 // answered from one list rather than four scattered checks. Add to this
 // array when a new table gains a `category_id`.

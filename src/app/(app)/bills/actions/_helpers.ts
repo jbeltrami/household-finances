@@ -4,10 +4,6 @@
 import { isIconKey } from "@/lib/icons/registry";
 import { todayParts } from "@/helpers/date";
 
-// Postgres error code for unique_violation (our partial unique index
-// on active template names).
-export const UNIQUE_VIOLATION = "23505";
-
 export type TemplateFields = {
   name: string;
   defaultAmount: number;

@@ -5,12 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import {
-  UNIQUE_VIOLATION,
-  kindLabel,
-  parseCategoryFields,
-  parseKind,
-} from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { kindLabel, parseCategoryFields, parseKind } from "./_helpers";
 
 // Renaming, recolouring and re-iconing are one action: they are the same
 // edit form, and splitting them would mean three round trips to change a

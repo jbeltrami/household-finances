@@ -5,10 +5,6 @@ import { isIconKey } from "@/lib/icons/registry";
 import { isCategoryColor, DEFAULT_CATEGORY_COLOR } from "@/lib/colors/palette";
 import type { CategoryKind } from "@/helpers/taxonomy";
 
-// Postgres unique_violation, raised by the partial unique index on
-// (space_id, kind, lower(trim(name))) WHERE active.
-export const UNIQUE_VIOLATION = "23505";
-
 export type CategoryFields = {
   name: string;
   icon: string | null;

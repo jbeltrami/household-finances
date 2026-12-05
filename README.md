@@ -68,7 +68,7 @@ Migrations live in `supabase/migrations/` and apply in filename order. Either:
 - Paste each file's contents into Supabase **SQL Editor** in order, or
 - Run `supabase db push --remote` with the Supabase CLI (v3+ pushes to the local stack without `--remote`).
 
-Current head: `0017_cap_financing_installments.sql`.
+Current head: `0018_ownership_and_direction_foreign_keys.sql`. Before pushing 0018, run `supabase/checks/0018_preflight.sql` in the SQL Editor: it must return no rows.
 
 ### 4. Create the Storage bucket
 

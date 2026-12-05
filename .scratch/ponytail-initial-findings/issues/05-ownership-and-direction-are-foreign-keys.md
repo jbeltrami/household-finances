@@ -42,26 +42,26 @@ See decisions 4 and 5 and stories 18–29, 38 and 39 in
 **Blocked by:** 03 (0018 follows 0017, and this ticket extends 03's local SQL
 script).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Migration 0018 adds the keys, columns and checks above. The README's
+- [x] Migration 0018 adds the keys, columns and checks above. The README's
       "current head" names 0018.
-- [ ] A read-only check query, to run in the SQL Editor before migrating, lists
+- [x] A read-only check query, to run in the SQL Editor before migrating, lists
       every existing row that would break a new constraint.
-- [ ] The local SQL script expects refusals for a cross-space Categoria
+- [x] The local SQL script expects refusals for a cross-space Categoria
       reference, a wrong-direction Categoria, a cross-space Pagador and a
       cross-space loan child row.
-- [ ] The script deletes a Categoria in use and a Pagador in use, and expects
+- [x] The script deletes a Categoria in use and a Pagador in use, and expects
       only `category_id` / `payer_id` cleared on the referencing rows.
-- [ ] The Postgres error codes are defined once. The three `23505` copies are
+- [x] The Postgres error codes are defined once. The three `23505` copies are
       gone.
-- [ ] A refused Categoria or Pagador shows "Categoria inválida" / "Pagador
+- [x] A refused Categoria or Pagador shows "Categoria inválida" / "Pagador
       inválido". A refused loan child row shows "Financiamento não encontrado".
-- [ ] The loan-ownership guard, its call sites and the unused category-by-id
+- [x] The loan-ownership guard, its call sites and the unused category-by-id
       lookup are deleted.
-- [ ] `docs/adr/0005-…` exists and explains why every table carries a fixed
+- [x] `docs/adr/0005-…` exists and explains why every table carries a fixed
       `category_kind` column.
 - [ ] Before production: the project runs Postgres 15 or later, since
       `on delete set null (column)` needs it. This is noted in the report back
       to the maintainer, not done by the agent.
-- [ ] The whole suite, `typecheck` and `lint` pass.
+- [x] The whole suite, `typecheck` and `lint` pass.

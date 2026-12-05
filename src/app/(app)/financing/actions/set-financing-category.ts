@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { financingDetailUrl, financingUrl } from "@/helpers/paths";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Changes only the Categoria of a Financiamento.
@@ -29,6 +30,9 @@ export async function setFinancingCategory(
       .update({ category_id: categoryId })
       .eq("id", financingId);
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return { error: "Categoria inválida" };
+    }
     if (error) {
       return { error: `Falha ao salvar a categoria: ${error.message}` };
     }

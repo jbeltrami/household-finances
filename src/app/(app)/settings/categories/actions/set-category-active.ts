@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 // Deactivating is the normal way to retire a Categoria: it leaves every
 // row still pointing at it, so historical months keep adding up, while

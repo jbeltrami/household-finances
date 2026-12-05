@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { billsUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 // Bring a deactivated Conta back.
 //

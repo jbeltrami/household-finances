@@ -6,6 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkEntryEditable } from "@/helpers/lock";
 import { isIconKey } from "@/lib/icons/registry";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Update an existing entry row. Covers renames, icon changes, Categoria
@@ -81,6 +82,9 @@ export async function updateEntry(
       .update(patch)
       .eq("id", entryId);
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return { error: "Categoria inválida" };
+    }
     if (error)
       return { error: `Falha ao atualizar o lançamento: ${error.message}` };
 

@@ -6,6 +6,7 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkDateEditable } from "@/helpers/lock";
 import { todayYmd } from "@/helpers/date";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Create an income entry. Routes by `expected_date`, not the viewed
@@ -68,6 +69,13 @@ export async function createIncomeEntry(
       received: false,
     });
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return {
+        error: error.message.includes("payer_id_fkey")
+          ? "Pagador inválido"
+          : "Categoria inválida",
+      };
+    }
     if (error) return { error: `Falha ao criar a receita: ${error.message}` };
 
     revalidatePath(monthUrl(viewedYear, viewedMonth));

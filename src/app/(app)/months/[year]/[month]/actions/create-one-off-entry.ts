@@ -7,6 +7,7 @@ import { monthUrl } from "@/helpers/paths";
 import { checkDateEditable } from "@/helpers/lock";
 import { todayYmd } from "@/helpers/date";
 import { isIconKey } from "@/lib/icons/registry";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Create a one-off entry (money-out event with no template). The
@@ -83,6 +84,9 @@ export async function createOneOffEntry(
       installments_covered: 1,
     });
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return { error: "Categoria inválida" };
+    }
     if (error)
       return { error: `Falha ao criar o lançamento: ${error.message}` };
 

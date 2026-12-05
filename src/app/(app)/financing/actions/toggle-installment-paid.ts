@@ -6,7 +6,7 @@ import { requireSession } from "@/helpers/session";
 import { checkDateEditable } from "@/helpers/lock";
 import { parseYearMonthFromYmd, todayYmd } from "@/helpers/date";
 import { financingDetailUrl, monthUrl } from "@/helpers/paths";
-import { callerOwnsFinancing, UNIQUE_VIOLATION } from "./_helpers";
+import { FOREIGN_KEY_VIOLATION, UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 // Marks/unmarks installment N of a financing as paid. Keyed by installment
 // number (stable across schedule reshaping). Toggle-style — throws on
@@ -21,10 +21,6 @@ export async function toggleInstallmentPaid(
 
   const { spaceId } = await requireSession(supabase);
 
-  if (!(await callerOwnsFinancing(supabase, financingId))) {
-    throw new Error("Financiamento não encontrado");
-  }
-
   const check = await checkDateEditable(supabase, spaceId, date);
   if (!check.ok) throw new Error(check.error);
 
@@ -37,6 +33,9 @@ export async function toggleInstallmentPaid(
         installment_number: installmentNumber,
         paid_on: todayYmd(),
       });
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      throw new Error("Financiamento não encontrado");
+    }
     // Already-paid (unique violation) is a no-op, not an error.
     if (error && error.code !== UNIQUE_VIOLATION) {
       throw new Error(`Falha ao marcar a parcela: ${error.message}`);

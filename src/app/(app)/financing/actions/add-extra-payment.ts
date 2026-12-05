@@ -7,7 +7,7 @@ import { checkDateEditable } from "@/helpers/lock";
 import { parseYearMonthFromYmd } from "@/helpers/date";
 import { financingDetailUrl, monthUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { callerOwnsFinancing } from "./_helpers";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 
 export async function addExtraPayment(
   prevState: FormState,
@@ -24,9 +24,6 @@ export async function addExtraPayment(
 
     const financingId = String(formData.get("financing_id") ?? "");
     if (!financingId) return { error: "Financiamento não informado" };
-    if (!(await callerOwnsFinancing(supabase, financingId))) {
-      return { error: "Financiamento não encontrado" };
-    }
 
     const date = String(formData.get("date") ?? "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return { error: "Data inválida" };
@@ -57,6 +54,9 @@ export async function addExtraPayment(
       notes,
     });
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return { error: "Financiamento não encontrado" };
+    }
     if (error) {
       return { error: `Falha ao registrar a amortização: ${error.message}` };
     }

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { financingUrl, financingDetailUrl } from "@/helpers/paths";
+import { FOREIGN_KEY_VIOLATION } from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 import { parseFinancingFields } from "./_helpers";
 
@@ -41,6 +42,9 @@ export async function createFinancing(
       installments_total: f.installmentsTotal,
     });
 
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      return { error: "Categoria inválida" };
+    }
     if (error) {
       return { error: `Falha ao salvar o financiamento: ${error.message}` };
     }

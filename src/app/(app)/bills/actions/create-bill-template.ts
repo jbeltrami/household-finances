@@ -5,11 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { billsUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import {
-  UNIQUE_VIOLATION,
-  computeBiweeklyAnchor,
-  parseTemplateFields,
-} from "./_helpers";
+import { FOREIGN_KEY_VIOLATION, UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { computeBiweeklyAnchor, parseTemplateFields } from "./_helpers";
 
 export async function createBillTemplate(
   prevState: FormState,
@@ -57,6 +54,9 @@ export async function createBillTemplate(
       });
 
     if (insertError) {
+      if (insertError.code === FOREIGN_KEY_VIOLATION) {
+        return { error: "Categoria inválida" };
+      }
       if (insertError.code === UNIQUE_VIOLATION) {
         return { error: `Já existe uma conta ativa chamada "${name}"` };
       }

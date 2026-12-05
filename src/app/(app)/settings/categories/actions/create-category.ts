@@ -5,12 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import {
-  UNIQUE_VIOLATION,
-  kindLabel,
-  parseCategoryFields,
-  parseKind,
-} from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
+import { kindLabel, parseCategoryFields, parseKind } from "./_helpers";
 
 export async function createCategory(
   prevState: FormState,

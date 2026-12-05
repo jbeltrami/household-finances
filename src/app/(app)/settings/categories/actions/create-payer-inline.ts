@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import type { PayerRow } from "@/helpers/taxonomy";
-import { UNIQUE_VIOLATION } from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 export type CreatePayerResult = {
   error: string | null;

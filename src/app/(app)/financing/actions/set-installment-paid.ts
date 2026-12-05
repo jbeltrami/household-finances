@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { parseYearMonthFromYmd } from "@/helpers/date";
 import { financingDetailUrl, monthUrl } from "@/helpers/paths";
-import { callerOwnsFinancing, UNIQUE_VIOLATION } from "./_helpers";
+import { FOREIGN_KEY_VIOLATION, UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 // Marks/unmarks a financing installment paid from the financing detail page.
 //
@@ -24,10 +24,6 @@ export async function setInstallmentPaid(
 
   const { spaceId } = await requireSession(supabase);
 
-  if (!(await callerOwnsFinancing(supabase, financingId))) {
-    throw new Error("Financiamento não encontrado");
-  }
-
   if (newPaid) {
     const { error } = await supabase
       .from("financing_installment_payments")
@@ -37,6 +33,9 @@ export async function setInstallmentPaid(
         installment_number: installmentNumber,
         paid_on: date,
       });
+    if (error?.code === FOREIGN_KEY_VIOLATION) {
+      throw new Error("Financiamento não encontrado");
+    }
     if (error && error.code !== UNIQUE_VIOLATION) {
       throw new Error(`Falha ao marcar a parcela: ${error.message}`);
     }

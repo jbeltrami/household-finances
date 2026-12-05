@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { settingsCategoriesUrl } from "@/helpers/paths";
 import { type FormState } from "../form-state";
-import { UNIQUE_VIOLATION } from "./_helpers";
+import { UNIQUE_VIOLATION } from "@/lib/supabase/errors";
 
 // Deactivating retires a Pagador without touching the Receitas that point
 // at it. Reactivating can collide, because the partial unique index only
