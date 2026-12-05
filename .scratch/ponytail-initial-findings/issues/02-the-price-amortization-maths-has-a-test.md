@@ -14,7 +14,7 @@ See stories 36–37 and the testing decisions in
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] 100 000 at 1% a month over 12 parcelas gives a parcela of 8 884.88 and a
       final balance of zero.
