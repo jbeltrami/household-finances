@@ -13,6 +13,7 @@ import {
 import CurrencyInput from "@/components/CurrencyInput/CurrencyInput";
 import { createFinancing } from "../../actions";
 import { initialFormState } from "../../form-state";
+import { MAX_FINANCING_INSTALLMENTS } from "../../actions/_helpers";
 import AmortizationTable from "../AmortizationTable/AmortizationTable";
 import CategorySelect from "@/components/CategorySelect/CategorySelect";
 import type { CategoryRow } from "@/helpers/taxonomy";
@@ -37,7 +38,7 @@ function previewSchedule(v: FormValues): Schedule | null {
   if (!Number.isFinite(rate) || rate < 0) return null;
   if (!Number.isInteger(installments) || installments <= 0) return null;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.startDate)) return null;
-  if (installments > 1200) return null; // guard against runaway tables
+  if (installments > MAX_FINANCING_INSTALLMENTS) return null; // guard against runaway tables
   try {
     return buildSchedule({
       principal,

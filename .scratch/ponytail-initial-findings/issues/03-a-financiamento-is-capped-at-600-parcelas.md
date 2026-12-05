@@ -13,14 +13,14 @@ See decision 2 and stories 12–14 in `docs/specs/ponytail-initial-findings.md`.
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The financing form parser accepts 600 and refuses 601 with a Portuguese
+- [x] The financing form parser accepts 600 and refuses 601 with a Portuguese
       message. It is tested with plain `FormData` and no fakes.
-- [ ] Migration 0017 adds a check constraint with the same bound on
+- [x] Migration 0017 adds a check constraint with the same bound on
       `financings.installments_total`.
-- [ ] The README's "current head" names 0017.
-- [ ] A SQL script, run against a local Supabase in Docker (`supabase start`,
+- [x] The README's "current head" names 0017.
+- [x] A SQL script, run against a local Supabase in Docker (`supabase start`,
       stopped afterwards; the hosted project is never touched), inserts a
       601-parcela Financiamento and is refused. Ticket 05 extends this script.
-- [ ] The whole suite, `typecheck` and `lint` pass.
+- [x] The whole suite, `typecheck` and `lint` pass.

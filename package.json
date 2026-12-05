@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "db:check": "supabase db reset --local && docker exec -i supabase_db_household-finances psql -U postgres -v ON_ERROR_STOP=1 < supabase/checks/constraints.sql"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",

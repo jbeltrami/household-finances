@@ -6,6 +6,10 @@ import type { AmortizationSystem, RatePeriod } from "@/helpers/amortization";
 
 export const UNIQUE_VIOLATION = "23505";
 
+// Matches the check constraint in migration 0017. The amortization loops run
+// once per parcela, so a typo like 3 600 000 would stall every page and cron.
+export const MAX_FINANCING_INSTALLMENTS = 600;
+
 // True only if the financing is visible to the caller under RLS — i.e. it
 // belongs to their space. The child tables (extra payments, installment
 // payments) carry their own space_id, so RLS' WITH CHECK only verifies the
@@ -70,6 +74,11 @@ export function parseFinancingFields(formData: FormData): FinancingFields {
   const installmentsTotal = Number(formData.get("installments_total"));
   if (!Number.isInteger(installmentsTotal) || installmentsTotal <= 0) {
     throw new Error("Quantidade de parcelas inválida");
+  }
+  if (installmentsTotal > MAX_FINANCING_INSTALLMENTS) {
+    throw new Error(
+      `Um financiamento pode ter no máximo ${MAX_FINANCING_INSTALLMENTS} parcelas`
+    );
   }
 
   const categoryRaw = formData.get("category_id")?.toString().trim();
