@@ -19,6 +19,8 @@ export type FakeDb = {
   // and `.single()` hand back; an array is what awaiting the query directly
   // hands back as `data`.
   rows: Record<string, Row | Row[] | null>;
+  // A table seeded here answers every statement with this error and no data.
+  errors: Record<string, { message: string }>;
 };
 
 export type Recorded = {
@@ -26,7 +28,12 @@ export type Recorded = {
   updates: { table: string; values: Row; filters: Row }[];
 };
 
-class Query implements PromiseLike<{ data: Row | Row[] | null; error: null }> {
+type Result = {
+  data: Row | Row[] | null;
+  error: { message: string } | null;
+};
+
+class Query implements PromiseLike<Result> {
   constructor(
     private table: string,
     private db: FakeDb,
@@ -52,11 +59,15 @@ class Query implements PromiseLike<{ data: Row | Row[] | null; error: null }> {
     if (Array.isArray(held)) return held[0] ?? null;
     return held ?? null;
   }
+  private result(data: Row | Row[] | null): Result {
+    const error = this.db.errors[this.table] ?? null;
+    return error ? { data: null, error } : { data, error: null };
+  }
   async maybeSingle() {
-    return { data: this.one(), error: null };
+    return this.result(this.one());
   }
   async single() {
-    return { data: this.one(), error: null };
+    return this.result(this.one());
   }
   insert(values: Row) {
     this.recorded.inserts.push({ table: this.table, values });
@@ -73,19 +84,20 @@ class Query implements PromiseLike<{ data: Row | Row[] | null; error: null }> {
   // An un-awaited terminal call (insert/update without .select()) resolves
   // to the same shape PostgREST gives back.
   then<R1, R2>(
-    onFulfilled?:
-      | ((v: { data: Row | Row[] | null; error: null }) => R1 | PromiseLike<R1>)
-      | null,
+    onFulfilled?: ((v: Result) => R1 | PromiseLike<R1>) | null,
     onRejected?: ((reason: unknown) => R2 | PromiseLike<R2>) | null
   ): PromiseLike<R1 | R2> {
     const held = this.db.rows[this.table];
     const data = Array.isArray(held) ? held : null;
-    return Promise.resolve({ data, error: null }).then(onFulfilled, onRejected);
+    return Promise.resolve(this.result(data)).then(onFulfilled, onRejected);
   }
 }
 
-export function fakeSupabase(rows: Record<string, Row | Row[] | null>) {
-  const db: FakeDb = { rows };
+export function fakeSupabase(
+  rows: Record<string, Row | Row[] | null>,
+  errors: FakeDb["errors"] = {}
+) {
+  const db: FakeDb = { rows, errors };
   const recorded: Recorded = { inserts: [], updates: [] };
   const client = {
     from(table: string) {

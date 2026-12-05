@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isAuthorizedCron } from "@/lib/cron";
+import { isAuthorizedCron, optedInSpaceIds } from "@/lib/cron";
 import { performReportGeneration } from "@/helpers/reports";
 import { sendMonthlyReportForId } from "@/lib/email/send-monthly-report";
 import { addMonthsYm, currentYearMonth } from "@/helpers/date";
@@ -20,28 +20,12 @@ export async function GET(request: NextRequest) {
 
   const admin = createAdminClient();
 
-  // All spaces minus opted-out ones (absence of a settings row
-  // = enabled, so we only need to exclude rows where enabled=false).
-  // Every space is personal — there are no other kinds.
-  const { data: allSpaces, error: spacesError } = await admin
-    .from("spaces")
-    .select("id");
-  if (spacesError) {
-    return Response.json(
-      { error: `Failed to list spaces: ${spacesError.message}` },
-      { status: 500 }
-    );
+  let spaceIds: string[];
+  try {
+    spaceIds = await optedInSpaceIds(admin, "monthly_report_enabled");
+  } catch (e) {
+    return Response.json({ error: (e as Error).message }, { status: 500 });
   }
-
-  const { data: optedOut } = await admin
-    .from("notification_settings")
-    .select("space_id")
-    .eq("monthly_report_enabled", false);
-
-  const optedOutSet = new Set(
-    (optedOut ?? []).map((r) => r.space_id as string)
-  );
-  const optInSpaces = (allSpaces ?? []).filter((s) => !optedOutSet.has(s.id));
 
   const baseUrl = baseUrlFrom(
     request.headers.get("host"),
@@ -57,13 +41,13 @@ export async function GET(request: NextRequest) {
   let empty = 0;
   let failed = 0;
 
-  for (const space of optInSpaces) {
+  for (const spaceId of spaceIds) {
     try {
       // Idempotency: skip if a sent_at exists for this (space, month).
       const { data: existing } = await admin
         .from("monthly_reports")
         .select("id, sent_at")
-        .eq("space_id", space.id)
+        .eq("space_id", spaceId)
         .eq("year", year)
         .eq("month", month)
         .maybeSingle();
@@ -79,7 +63,7 @@ export async function GET(request: NextRequest) {
         const result = await performReportGeneration(
           admin,
           admin,
-          space.id,
+          spaceId,
           year,
           month
         );
@@ -90,7 +74,7 @@ export async function GET(request: NextRequest) {
         const { data: row } = await admin
           .from("monthly_reports")
           .select("id")
-          .eq("space_id", space.id)
+          .eq("space_id", spaceId)
           .eq("year", year)
           .eq("month", month)
           .single();
@@ -105,14 +89,14 @@ export async function GET(request: NextRequest) {
       await sendMonthlyReportForId(admin, reportId, baseUrl);
       sent += 1;
     } catch (e) {
-      console.error(`Cron failed for space ${space.id}:`, e);
+      console.error(`Cron failed for space ${spaceId}:`, e);
       failed += 1;
     }
   }
 
   return Response.json({
     runFor: prevYm,
-    spaces: optInSpaces.length,
+    spaces: spaceIds.length,
     generated,
     sent,
     alreadySent,

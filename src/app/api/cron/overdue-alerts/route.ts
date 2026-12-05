@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { isAuthorizedCron } from "@/lib/cron";
+import { isAuthorizedCron, optedInSpaceIds } from "@/lib/cron";
 import { sendOverdueAlertForSpace } from "@/lib/email/send-overdue-alert";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { todayYmd } from "@/helpers/date";
@@ -35,65 +35,37 @@ export async function GET(request: NextRequest) {
 
   const admin = createAdminClient();
 
-  const { data: allSpaces, error: spacesError } = await admin
-    .from("spaces")
-    .select("id");
-  if (spacesError) {
-    return Response.json(
-      { error: `Failed to list spaces: ${spacesError.message}` },
-      { status: 500 }
-    );
+  let spaceIds: string[];
+  try {
+    spaceIds = await optedInSpaceIds(admin, "overdue_alert_enabled");
+  } catch (e) {
+    return Response.json({ error: (e as Error).message }, { status: 500 });
   }
-
-  // Absence of a settings row means enabled, so the filter is every space
-  // minus the ones that explicitly opted out.
-  const { data: optedOut, error: optedOutError } = await admin
-    .from("notification_settings")
-    .select("space_id")
-    .eq("overdue_alert_enabled", false);
-
-  // Fail closed. An unchecked error here leaves the opt-out set empty, which
-  // reads as "nobody opted out" and mails everyone who ever switched Avisos
-  // off — every day, since this run has no idempotency to stop it repeating.
-  if (optedOutError) {
-    return Response.json(
-      { error: `Failed to read opt-outs: ${optedOutError.message}` },
-      { status: 500 }
-    );
-  }
-
-  const optedOutSet = new Set(
-    (optedOut ?? []).map((r) => r.space_id as string)
-  );
-  const optInSpaces = (allSpaces ?? []).filter((s) => !optedOutSet.has(s.id));
 
   let sent = 0;
   let empty = 0;
   let failed = 0;
 
-  for (const space of optInSpaces) {
+  for (const spaceId of spaceIds) {
     // One space's failure must not cost every later space its Aviso.
     try {
       const result = await sendOverdueAlertForSpace(
         admin,
-        space.id,
+        spaceId,
         baseUrl,
         today
       );
       if (result.sent) sent += 1;
       else empty += 1;
     } catch (e) {
-      console.error(`Aviso failed for space ${space.id}:`, e);
+      console.error(`Aviso failed for space ${spaceId}:`, e);
       failed += 1;
     }
   }
 
   return Response.json({
     runDate: today,
-    spaces: optInSpaces.length,
-    // Two different silences, reported separately: opted out never enters the
-    // loop, empty went through it and found the month clean.
-    optedOut: optedOutSet.size,
+    spaces: spaceIds.length,
     sent,
     empty,
     failed,
