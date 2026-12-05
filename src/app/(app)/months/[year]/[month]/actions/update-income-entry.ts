@@ -50,7 +50,8 @@ export async function updateIncomeEntry(
       })
       .eq("id", entryId);
 
-    if (error) return { error: `Falha ao atualizar a receita: ${error.message}` };
+    if (error)
+      return { error: `Falha ao atualizar a receita: ${error.message}` };
 
     revalidatePath(monthUrl(check.year, check.month));
     return { error: null };

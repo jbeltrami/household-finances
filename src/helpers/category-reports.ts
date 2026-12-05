@@ -54,7 +54,7 @@ export type CategorySpend = {
   category: ResolvedCategory | null;
   total: number;
   count: number;
-  billsTotal: number;   // paid bill exceptions
+  billsTotal: number; // paid bill exceptions
   billsCount: number;
   expensesTotal: number; // one-off entries
   expensesCount: number;
@@ -138,7 +138,7 @@ export function foldCategorySpend(
     // A Categoria that has since been deactivated is still resolved: it must
     // keep labelling the history filed under it, or retiring one would
     // silently move months of spend into "Sem categoria".
-    const category = categoryId ? categoryById.get(categoryId) ?? null : null;
+    const category = categoryId ? (categoryById.get(categoryId) ?? null) : null;
     const key = category ? category.id : NULL_KEY;
 
     const existing = accum.get(key) ?? {
@@ -219,7 +219,9 @@ export async function getCategorySpendForRange(
   // Only the templates actually referenced in the range, so a space with
   // years of retired Contas doesn't pay for all of them on every report.
   const templateIds = Array.from(
-    new Set(entries.map((e) => e.template_id).filter((id): id is string => !!id))
+    new Set(
+      entries.map((e) => e.template_id).filter((id): id is string => !!id)
+    )
   );
 
   const [templatesRes, categories] = await Promise.all([
@@ -246,5 +248,10 @@ export async function getCategorySpendForYear(
   spaceId: string,
   year: number
 ): Promise<CategorySpend[]> {
-  return getCategorySpendForRange(supabase, spaceId, `${year}-01-01`, `${year}-12-31`);
+  return getCategorySpendForRange(
+    supabase,
+    spaceId,
+    `${year}-01-01`,
+    `${year}-12-31`
+  );
 }

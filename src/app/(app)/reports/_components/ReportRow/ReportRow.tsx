@@ -106,8 +106,12 @@ export default function ReportRow({ row }: Props) {
               type="button"
               onClick={handleSend}
               disabled={pending}
-              aria-label={row.sentAt ? "Reenviar por e-mail" : "Enviar por e-mail"}
-              data-tooltip={row.sentAt ? "Reenviar por e-mail" : "Enviar por e-mail"}
+              aria-label={
+                row.sentAt ? "Reenviar por e-mail" : "Enviar por e-mail"
+              }
+              data-tooltip={
+                row.sentAt ? "Reenviar por e-mail" : "Enviar por e-mail"
+              }
               className="rounded-md p-2 text-muted transition-colors hover:bg-surface-2 hover:text-fg disabled:opacity-50"
             >
               <Send className="h-4 w-4" strokeWidth={2} />

@@ -185,11 +185,7 @@ export default function GuidePage() {
         {SECTIONS.map((section) => {
           const Icon = section.icon;
           return (
-            <section
-              key={section.id}
-              id={section.id}
-              className="scroll-mt-24"
-            >
+            <section key={section.id} id={section.id} className="scroll-mt-24">
               <div className="flex items-center gap-3">
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
                   <Icon className="h-5 w-5" strokeWidth={1.75} />

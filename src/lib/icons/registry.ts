@@ -116,7 +116,11 @@ export function iconFor(key: string | null | undefined): LucideIcon {
   return Receipt;
 }
 
-export function getIconList(): { key: IconKey; label: string; Icon: LucideIcon }[] {
+export function getIconList(): {
+  key: IconKey;
+  label: string;
+  Icon: LucideIcon;
+}[] {
   return Object.entries(ICONS).map(([key, entry]) => ({
     key: key as IconKey,
     label: entry.label,

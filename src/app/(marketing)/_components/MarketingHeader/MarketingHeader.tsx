@@ -31,7 +31,8 @@ export default function MarketingHeader({ isAuthed, appUrl }: Props) {
           className="font-display text-xl text-fg"
           onClick={() => setOpen(false)}
         >
-          Home <span className="font-semibold italic text-accent">Finances</span>
+          Home{" "}
+          <span className="font-semibold italic text-accent">Finances</span>
         </Link>
 
         {/* Desktop nav */}
@@ -45,9 +46,7 @@ export default function MarketingHeader({ isAuthed, appUrl }: Props) {
                 aria-current={active ? "page" : undefined}
                 className={
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors " +
-                  (active
-                    ? "text-fg"
-                    : "text-muted hover:text-fg")
+                  (active ? "text-fg" : "text-muted hover:text-fg")
                 }
               >
                 {link.label}
@@ -89,7 +88,9 @@ export default function MarketingHeader({ isAuthed, appUrl }: Props) {
                   aria-current={active ? "page" : undefined}
                   className={
                     "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors " +
-                    (active ? "bg-surface-2 text-fg" : "text-muted hover:bg-surface-2 hover:text-fg")
+                    (active
+                      ? "bg-surface-2 text-fg"
+                      : "text-muted hover:bg-surface-2 hover:text-fg")
                   }
                 >
                   {link.label}

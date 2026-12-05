@@ -50,7 +50,11 @@ describe("foldNonEmptyMonths", () => {
   });
 
   it("counts a month as non-empty when only a Conta recorrente covers it", () => {
-    const result = foldNonEmptyMonths({ ...YEAR, datedMonths: [], templates: [indefinite] });
+    const result = foldNonEmptyMonths({
+      ...YEAR,
+      datedMonths: [],
+      templates: [indefinite],
+    });
     expect(months(result)).toHaveLength(12);
     expect(months(result)[0]).toBe("2026-12");
     expect(months(result)[11]).toBe("2026-01");

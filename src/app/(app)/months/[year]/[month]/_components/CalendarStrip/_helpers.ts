@@ -15,10 +15,7 @@ export type CalendarCell = {
 // Always returns 42 cells so the grid height is stable across months. Cells
 // from the previous and next month are marked `inCurrentMonth: false` so the
 // UI can fade them.
-export function buildCalendarGrid(
-  year: number,
-  month: number
-): CalendarCell[] {
+export function buildCalendarGrid(year: number, month: number): CalendarCell[] {
   const firstOfMonth = new Date(year, month - 1, 1);
   // JS Date.getDay() is already 0=Sunday..6=Saturday, which is the column
   // order the grid wants — so there is nothing to convert. This used to

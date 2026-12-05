@@ -6,7 +6,11 @@ import CategoryChip from "@/components/CategoryChip";
 import IconPicker from "@/components/IconPicker/IconPicker";
 import ColorPicker from "@/components/ColorPicker/ColorPicker";
 import type { CategoryRow as Category } from "@/helpers/taxonomy";
-import { deleteCategory, setCategoryActive, updateCategory } from "../../actions";
+import {
+  deleteCategory,
+  setCategoryActive,
+  updateCategory,
+} from "../../actions";
 import { initialFormState } from "../../form-state";
 
 type Props = {
@@ -41,17 +45,16 @@ export default function CategoryRow({ category }: Props) {
   if (editing) {
     return (
       <li className="px-3 py-3">
-        <form
-          ref={formRef}
-          action={handleSave}
-          className="flex flex-col gap-3"
-        >
+        <form ref={formRef} action={handleSave} className="flex flex-col gap-3">
           <input type="hidden" name="id" value={category.id} />
           <input type="hidden" name="kind" value={category.kind} />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="flex-1">
-              <label htmlFor={`edit-name-${category.id}`} className="field-label">
+              <label
+                htmlFor={`edit-name-${category.id}`}
+                className="field-label"
+              >
                 Nome
               </label>
               <input

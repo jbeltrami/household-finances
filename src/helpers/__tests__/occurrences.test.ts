@@ -14,7 +14,11 @@ const TEMPLATE = {
   currency: "BRL",
 };
 
-const virtualTarget = { kind: "virtual", templateId: "tpl-1", date: OPEN_MONTH } as const;
+const virtualTarget = {
+  kind: "virtual",
+  templateId: "tpl-1",
+  date: OPEN_MONTH,
+} as const;
 
 function seedForVirtual(overrides: Record<string, unknown> = {}) {
   return fakeSupabase({

@@ -62,7 +62,9 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const optedOutSet = new Set((optedOut ?? []).map((r) => r.space_id as string));
+  const optedOutSet = new Set(
+    (optedOut ?? []).map((r) => r.space_id as string)
+  );
   const optInSpaces = (allSpaces ?? []).filter((s) => !optedOutSet.has(s.id));
 
   let sent = 0;

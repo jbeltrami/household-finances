@@ -97,8 +97,8 @@ export default function SidebarNav({
   monthHref,
 }: Props) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);                       // mobile drawer
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);  // desktop rail
+  const [open, setOpen] = useState(false); // mobile drawer
+  const [collapsed, setCollapsed] = useState(defaultCollapsed); // desktop rail
 
   const close = () => setOpen(false);
   const toggleCollapsed = () => {
@@ -170,7 +170,9 @@ export default function SidebarNav({
           <button
             type="button"
             onClick={toggleCollapsed}
-            aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
+            aria-label={
+              collapsed ? "Expandir barra lateral" : "Recolher barra lateral"
+            }
             data-tooltip={collapsed ? "Expandir" : "Recolher"}
             className="hidden h-8 w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg md:flex"
           >
@@ -217,7 +219,9 @@ export default function SidebarNav({
               >
                 <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
                 {/* Label is always rendered (so mobile drawer shows it), but hidden on md+ when collapsed */}
-                <span className={collapsed ? "md:hidden" : ""}>{item.label}</span>
+                <span className={collapsed ? "md:hidden" : ""}>
+                  {item.label}
+                </span>
               </Link>
             );
           })}

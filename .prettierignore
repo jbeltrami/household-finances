@@ -1,0 +1,4 @@
+# Prose and hand-written pages keep their own layout; the lockfile is npm's.
+*.md
+docs/
+package-lock.json

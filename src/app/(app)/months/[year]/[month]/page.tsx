@@ -47,27 +47,27 @@ export default async function MonthlyViewPage({
     financingItems,
     taxonomy,
   ] = await Promise.all([
-      fetchMonthUnlock(supabase, spaceId, year, month),
-      supabase
-        .from("month_unlocks")
-        .select("year, month")
-        .eq("space_id", spaceId),
-      getEntriesForMonth(supabase, spaceIds, year, month),
-      supabase
-        .from("income_entries")
-        .select(
-          "id, space_id, name, amount, expected_date, received, category_id, payer_id"
-        )
-        .in("space_id", spaceIds)
-        .gte("expected_date", start)
-        .lte("expected_date", end)
-        .order("expected_date", { ascending: true }),
-      getFinancingMonthItems(supabase, spaceId, year, month),
-      // Both halves of both lists in one read: `active` is what the pickers
-      // may offer, `byId` is what already-filed rows are labelled with, so a
-      // Receita under a retired Categoria still shows it.
-      getTaxonomy(supabase, spaceId),
-    ]);
+    fetchMonthUnlock(supabase, spaceId, year, month),
+    supabase
+      .from("month_unlocks")
+      .select("year, month")
+      .eq("space_id", spaceId),
+    getEntriesForMonth(supabase, spaceIds, year, month),
+    supabase
+      .from("income_entries")
+      .select(
+        "id, space_id, name, amount, expected_date, received, category_id, payer_id"
+      )
+      .in("space_id", spaceIds)
+      .gte("expected_date", start)
+      .lte("expected_date", end)
+      .order("expected_date", { ascending: true }),
+    getFinancingMonthItems(supabase, spaceId, year, month),
+    // Both halves of both lists in one read: `active` is what the pickers
+    // may offer, `byId` is what already-filed rows are labelled with, so a
+    // Receita under a retired Categoria still shows it.
+    getTaxonomy(supabase, spaceId),
+  ]);
 
   // Financing installments surface as bills; extra payments as expenses.
   const mortgageBills = financingItems.bills;
@@ -100,9 +100,9 @@ export default async function MonthlyViewPage({
     expected_date: i.expected_date,
     received: i.received,
     category: i.category_id
-      ? taxonomy.income.byId.get(i.category_id) ?? null
+      ? (taxonomy.income.byId.get(i.category_id) ?? null)
       : null,
-    payer: i.payer_id ? taxonomy.payers.byId.get(i.payer_id) ?? null : null,
+    payer: i.payer_id ? (taxonomy.payers.byId.get(i.payer_id) ?? null) : null,
   }));
 
   const today = todayYmd();

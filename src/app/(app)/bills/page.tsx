@@ -47,7 +47,7 @@ export default async function BillsPage() {
     default_amount: t.default_amount,
     currency: t.currency,
     category_id: t.category_id,
-    category: t.category_id ? categoryById.get(t.category_id) ?? null : null,
+    category: t.category_id ? (categoryById.get(t.category_id) ?? null) : null,
     icon: t.icon,
     active: t.active,
     cadence: (t.cadence as string) ?? "monthly",
@@ -66,10 +66,7 @@ export default async function BillsPage() {
   for (const p of paidRowsRes.data ?? []) {
     const tid = p.template_id as string;
     const cov = (p.installments_covered as number) ?? 1;
-    paidCoveredByTemplate.set(
-      tid,
-      (paidCoveredByTemplate.get(tid) ?? 0) + cov
-    );
+    paidCoveredByTemplate.set(tid, (paidCoveredByTemplate.get(tid) ?? 0) + cov);
   }
 
   const activeTemplates: BillTemplate[] = [];
@@ -96,8 +93,8 @@ export default async function BillsPage() {
     <div className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <h1 className="text-2xl font-semibold text-fg">Contas recorrentes</h1>
       <p className="mt-1 text-sm text-muted">
-        Os modelos se expandem virtualmente em ocorrências mensais. Edições
-        em ocorrências específicas só são materializadas quando você paga,
+        Os modelos se expandem virtualmente em ocorrências mensais. Edições em
+        ocorrências específicas só são materializadas quando você paga,
         sobrescreve ou ignora a conta.
       </p>
 

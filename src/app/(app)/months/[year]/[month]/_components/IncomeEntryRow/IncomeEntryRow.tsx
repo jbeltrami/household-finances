@@ -161,7 +161,10 @@ export default function IncomeEntryRow({
         (isHighlighted ? "bg-accent-soft" : "")
       }
     >
-      <StatusIcon className={`h-5 w-5 shrink-0 ${statusColor}`} strokeWidth={2} />
+      <StatusIcon
+        className={`h-5 w-5 shrink-0 ${statusColor}`}
+        strokeWidth={2}
+      />
       {entry.payer && (
         <PayerChip
           name={entry.payer.name}

@@ -53,7 +53,10 @@ export async function writeOccurrence(
       .update(patch)
       .eq("id", target.entryId);
     if (error) {
-      return { ok: false, error: `Falha ao salvar o lançamento: ${error.message}` };
+      return {
+        ok: false,
+        error: `Falha ao salvar o lançamento: ${error.message}`,
+      };
     }
 
     return {
@@ -106,7 +109,10 @@ export async function writeOccurrence(
   });
 
   if (error) {
-    return { ok: false, error: `Falha ao salvar o lançamento: ${error.message}` };
+    return {
+      ok: false,
+      error: `Falha ao salvar o lançamento: ${error.message}`,
+    };
   }
 
   return {

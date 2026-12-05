@@ -3,11 +3,46 @@ import { getTaxonomy, payerInitials } from "../taxonomy";
 import { fakeSupabase } from "./fake-supabase";
 
 const CATEGORIES = [
-  { id: "c1", kind: "outflow", name: "Moradia", icon: null, color: "slate", active: true },
-  { id: "c2", kind: "outflow", name: "Água", icon: null, color: "blue", active: true },
-  { id: "c3", kind: "outflow", name: "Antigo", icon: null, color: "red", active: false },
-  { id: "c4", kind: "income", name: "Salário", icon: null, color: "green", active: true },
-  { id: "c5", kind: "income", name: "Extinta", icon: null, color: "gray", active: false },
+  {
+    id: "c1",
+    kind: "outflow",
+    name: "Moradia",
+    icon: null,
+    color: "slate",
+    active: true,
+  },
+  {
+    id: "c2",
+    kind: "outflow",
+    name: "Água",
+    icon: null,
+    color: "blue",
+    active: true,
+  },
+  {
+    id: "c3",
+    kind: "outflow",
+    name: "Antigo",
+    icon: null,
+    color: "red",
+    active: false,
+  },
+  {
+    id: "c4",
+    kind: "income",
+    name: "Salário",
+    icon: null,
+    color: "green",
+    active: true,
+  },
+  {
+    id: "c5",
+    kind: "income",
+    name: "Extinta",
+    icon: null,
+    color: "gray",
+    active: false,
+  },
 ];
 
 const PAYERS = [

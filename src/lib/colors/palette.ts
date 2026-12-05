@@ -11,9 +11,9 @@
 // keeps the same colour across every render of a report.
 
 type PaletteEntry = {
-  label: string;  // Portuguese label shown in the picker
+  label: string; // Portuguese label shown in the picker
   swatch: string; // solid fill, for the picker's colour dots
-  chip: string;   // tinted background + readable text, for the icon chip
+  chip: string; // tinted background + readable text, for the icon chip
 };
 
 // Class strings are written out in full (never interpolated) so Tailwind's
@@ -83,7 +83,11 @@ export function colorFor(key: string | null | undefined): PaletteEntry {
   return CATEGORY_COLORS[DEFAULT_CATEGORY_COLOR];
 }
 
-export function getColorOptions(): { key: CategoryColorKey; label: string; swatch: string }[] {
+export function getColorOptions(): {
+  key: CategoryColorKey;
+  label: string;
+  swatch: string;
+}[] {
   return Object.entries(CATEGORY_COLORS).map(([key, entry]) => ({
     key,
     label: entry.label,

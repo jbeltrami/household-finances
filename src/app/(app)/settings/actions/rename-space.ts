@@ -23,7 +23,8 @@ export async function renameSpace(
 
     const name = formData.get("name")?.toString().trim();
     if (!name) return { error: "O nome é obrigatório" };
-    if (name.length < 2) return { error: "O nome precisa ter pelo menos 2 caracteres" };
+    if (name.length < 2)
+      return { error: "O nome precisa ter pelo menos 2 caracteres" };
 
     const { error } = await supabase
       .from("spaces")

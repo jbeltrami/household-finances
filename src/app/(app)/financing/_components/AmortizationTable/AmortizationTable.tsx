@@ -10,7 +10,11 @@ type Props = {
   // the financing detail page to mark installments paid, incl. backfilling
   // past months). togglePending disables the controls while a write is in
   // flight.
-  onTogglePaid?: (installmentNumber: number, date: string, newPaid: boolean) => void;
+  onTogglePaid?: (
+    installmentNumber: number,
+    date: string,
+    newPaid: boolean
+  ) => void;
   togglePending?: boolean;
 };
 
@@ -52,8 +56,7 @@ export default function AmortizationTable({
               <tr
                 key={row.number}
                 className={
-                  "border-t border-subtle " +
-                  (paid ? "bg-accent-soft" : "")
+                  "border-t border-subtle " + (paid ? "bg-accent-soft" : "")
                 }
               >
                 <td className="px-3 py-1.5 text-muted">{row.number}</td>

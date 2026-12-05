@@ -263,10 +263,7 @@ describe("foldCategorySpend", () => {
     });
 
     it("marks each line as a Conta or a Despesa", () => {
-      const result = fold([
-        bill({ category_id: CONSUMO.id }),
-        despesa(),
-      ]);
+      const result = fold([bill({ category_id: CONSUMO.id }), despesa()]);
       const kinds = byName(result, "Consumo")?.lines.map((l) => l.kind);
 
       expect(kinds).toContain("bill");

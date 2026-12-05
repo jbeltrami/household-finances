@@ -83,7 +83,8 @@ export async function createOneOffEntry(
       installments_covered: 1,
     });
 
-    if (error) return { error: `Falha ao criar o lançamento: ${error.message}` };
+    if (error)
+      return { error: `Falha ao criar o lançamento: ${error.message}` };
 
     revalidatePath(monthUrl(viewedYear, viewedMonth));
     if (check.year !== viewedYear || check.month !== viewedMonth) {

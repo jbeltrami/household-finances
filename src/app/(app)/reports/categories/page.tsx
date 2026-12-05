@@ -54,8 +54,8 @@ export default async function CategoryReportPage({
       </h1>
       <p className="mt-1 text-sm text-muted">
         Soma de contas pagas, despesas avulsas e parcelas de financiamento já
-        pagas, agrupadas pela categoria de cada lançamento. Toque numa
-        categoria para ver o que a compõe.
+        pagas, agrupadas pela categoria de cada lançamento. Toque numa categoria
+        para ver o que a compõe.
       </p>
 
       {/* Year nav */}

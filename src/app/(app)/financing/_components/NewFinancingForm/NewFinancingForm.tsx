@@ -82,7 +82,9 @@ export default function NewFinancingForm({ categories }: Props) {
     <div className="flex flex-col gap-5">
       <Card className="p-5">
         <form action={formAction}>
-          <h2 className="text-base font-medium text-fg">Dados do financiamento</h2>
+          <h2 className="text-base font-medium text-fg">
+            Dados do financiamento
+          </h2>
 
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -107,8 +109,8 @@ export default function NewFinancingForm({ categories }: Props) {
               </label>
               <CategorySelect id="financing_category" categories={categories} />
               <p className="mt-1 text-xs text-muted">
-                Financiamento é calculado à parte do restante do mês, então
-                sem categoria ele fica de fora dos relatórios de gastos.
+                Financiamento é calculado à parte do restante do mês, então sem
+                categoria ele fica de fora dos relatórios de gastos.
               </p>
             </div>
 
@@ -201,7 +203,9 @@ export default function NewFinancingForm({ categories }: Props) {
                 id="rate_period"
                 name="rate_period"
                 value={values.ratePeriod}
-                onChange={(e) => set("ratePeriod", e.target.value as RatePeriod)}
+                onChange={(e) =>
+                  set("ratePeriod", e.target.value as RatePeriod)
+                }
                 className="field-input field-select"
               >
                 <option value="annual">Ao ano (a.a.)</option>
@@ -234,7 +238,9 @@ export default function NewFinancingForm({ categories }: Props) {
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Stat
               label={values.system === "sac" ? "1ª parcela" : "Parcela"}
-              value={firstPayment != null ? brlFormatter.format(firstPayment) : "—"}
+              value={
+                firstPayment != null ? brlFormatter.format(firstPayment) : "—"
+              }
             />
             <Stat label="Parcelas" value={String(schedule.rows.length)} />
             <Stat

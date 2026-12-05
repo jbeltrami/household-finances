@@ -79,7 +79,9 @@ export default async function FinancingPage() {
         <>
           <FinancingOverviewCards
             overview={overview}
-            onlyFinancingId={ledger.length === 1 ? ledger[0].financing.id : null}
+            onlyFinancingId={
+              ledger.length === 1 ? ledger[0].financing.id : null
+            }
           />
           <FinancingOverviewCharts
             series={overview.series}
@@ -93,7 +95,7 @@ export default async function FinancingPage() {
                 summary={summary}
                 categoryName={
                   financing.category_id
-                    ? categoryNameById.get(financing.category_id) ?? null
+                    ? (categoryNameById.get(financing.category_id) ?? null)
                     : null
                 }
               />

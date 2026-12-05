@@ -99,9 +99,7 @@ export default function ActiveTemplatesSection({
                   </p>
                   <p className="text-xs text-muted">
                     {t.category ? t.category.name : "Sem categoria"}
-                    {!t.category?.active && t.category
-                      ? " (desativada)"
-                      : ""}
+                    {!t.category?.active && t.category ? " (desativada)" : ""}
                     {cadText ? ` · ${cadText}` : ""}
                   </p>
                   {installmentText && (

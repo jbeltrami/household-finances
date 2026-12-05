@@ -11,7 +11,11 @@ type Props = {
 // company logos, so an icon picker would leave every employer wearing the
 // same briefcase. Initials distinguish "Empresa X" from "Empresa Y" at a
 // glance and cost no picker at all.
-export default function PayerChip({ name, color, className = "h-9 w-9" }: Props) {
+export default function PayerChip({
+  name,
+  color,
+  className = "h-9 w-9",
+}: Props) {
   const palette = colorFor(color);
   return (
     <span

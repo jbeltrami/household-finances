@@ -14,8 +14,8 @@ import type { EntryRow } from "../../_types";
 import { isYmdInRange, type DayRange } from "@/helpers/day-range";
 
 type Props = {
-  expense: EntryRow;                 // template_id is guaranteed null here
-  categories: CategoryRow[];         // active outflow Categorias
+  expense: EntryRow; // template_id is guaranteed null here
+  categories: CategoryRow[]; // active outflow Categorias
   year: number;
   month: number;
   locked: boolean;
@@ -43,11 +43,7 @@ export default function ExpenseEntryRow({
   const handleUpdate = (formData: FormData) => {
     if (expense.id == null) return;
     startUpdate(async () => {
-      const result = await updateEntry(
-        expense.id!,
-        { error: null },
-        formData
-      );
+      const result = await updateEntry(expense.id!, { error: null }, formData);
       if (result.error) {
         setUpdateError(result.error);
       } else {

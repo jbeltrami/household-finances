@@ -50,13 +50,17 @@ export function parseTemplateFields(formData: FormData): TemplateFields {
     if (dueDayRaw) {
       dueDay = Number(dueDayRaw);
       if (!Number.isInteger(dueDay) || dueDay < 1 || dueDay > 31) {
-        throw new Error("O dia de vencimento precisa ser um número entre 1 e 31");
+        throw new Error(
+          "O dia de vencimento precisa ser um número entre 1 e 31"
+        );
       }
     }
   } else {
     const dowRaw = formData.get("day_of_week")?.toString();
     if (dowRaw == null || dowRaw === "") {
-      throw new Error("O dia da semana é obrigatório para contas semanais ou quinzenais");
+      throw new Error(
+        "O dia da semana é obrigatório para contas semanais ou quinzenais"
+      );
     }
     dayOfWeek = Number(dowRaw);
     if (!Number.isInteger(dayOfWeek) || dayOfWeek < 0 || dayOfWeek > 6) {
@@ -80,7 +84,9 @@ export function parseTemplateFields(formData: FormData): TemplateFields {
 
     installmentsTotal = Number(totalRaw);
     if (!Number.isInteger(installmentsTotal) || installmentsTotal <= 0) {
-      throw new Error("A quantidade de parcelas precisa ser um número inteiro positivo");
+      throw new Error(
+        "A quantidade de parcelas precisa ser um número inteiro positivo"
+      );
     }
 
     if (!/^\d{4}-\d{2}$/.test(startRaw)) {

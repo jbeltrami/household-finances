@@ -40,7 +40,10 @@ export default async function InsightsPage({ searchParams }: Props) {
   // month (the current month is still in progress and would skew the
   // average downward).
   const today = todayParts();
-  const [endYear, endMonth] = addMonthsYm(yearMonthKey(today.year, today.month), -1)
+  const [endYear, endMonth] = addMonthsYm(
+    yearMonthKey(today.year, today.month),
+    -1
+  )
     .split("-")
     .map(Number);
 
@@ -130,7 +133,9 @@ export default async function InsightsPage({ searchParams }: Props) {
                   Gastos totais médios
                 </dt>
                 <dd className="text-base font-semibold text-danger">
-                  {brlFormatter.format(averages.avgBills + averages.avgExpenses)}
+                  {brlFormatter.format(
+                    averages.avgBills + averages.avgExpenses
+                  )}
                 </dd>
               </div>
             </dl>
@@ -150,8 +155,8 @@ export default async function InsightsPage({ searchParams }: Props) {
       ) : (
         <Card className="mt-6 p-8 text-center">
           <p className="text-sm text-muted">
-            Ainda não há dados suficientes. Adicione receitas e contas para
-            ver suas metas financeiras.
+            Ainda não há dados suficientes. Adicione receitas e contas para ver
+            suas metas financeiras.
           </p>
         </Card>
       )}

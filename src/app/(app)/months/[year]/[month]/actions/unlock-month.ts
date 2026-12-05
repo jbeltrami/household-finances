@@ -29,7 +29,8 @@ export async function unlockMonth(
     const { spaceId, userId } = session;
 
     const reason = formData.get("reason")?.toString().trim();
-    if (!reason) return { error: "O motivo é obrigatório para desbloquear o mês" };
+    if (!reason)
+      return { error: "O motivo é obrigatório para desbloquear o mês" };
     if (reason.length < MIN_REASON_LENGTH) {
       return {
         error: `Reason must be at least ${MIN_REASON_LENGTH} characters`,

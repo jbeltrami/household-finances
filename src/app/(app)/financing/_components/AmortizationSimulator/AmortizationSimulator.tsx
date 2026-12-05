@@ -166,7 +166,12 @@ export default function AmortizationSimulator({
     if (!(Number(draft.amount) > 0) || !YMD.test(draft.date)) return;
     setOneOffs((list) => [
       ...list,
-      { id: nextId, amount: draft.amount, date: draft.date, effect: draft.effect },
+      {
+        id: nextId,
+        amount: draft.amount,
+        date: draft.date,
+        effect: draft.effect,
+      },
     ]);
     setNextId((n) => n + 1);
     setDraft({ amount: "", date: todayYmd(), effect: "reduce_term" });
@@ -203,7 +208,9 @@ export default function AmortizationSimulator({
             <input
               type="date"
               value={draft.date}
-              onChange={(e) => setDraft((d) => ({ ...d, date: e.target.value }))}
+              onChange={(e) =>
+                setDraft((d) => ({ ...d, date: e.target.value }))
+              }
               className="field-input"
             />
           </div>
@@ -463,7 +470,9 @@ function ComparisonSummary({
           </tbody>
         </table>
       </div>
-      <p className="mt-3 border-t border-subtle pt-3 text-sm text-fg">{delta}</p>
+      <p className="mt-3 border-t border-subtle pt-3 text-sm text-fg">
+        {delta}
+      </p>
     </div>
   );
 }

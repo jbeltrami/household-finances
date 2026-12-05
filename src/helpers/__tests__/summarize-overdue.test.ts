@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  isOverdue,
-  summarizeOverdue,
-  type MonthBill,
-} from "../month-summary";
+import { isOverdue, summarizeOverdue, type MonthBill } from "../month-summary";
 
 const TODAY = "2026-04-15";
 
@@ -34,13 +30,15 @@ function ledger(overrides: {
 
 describe("isOverdue", () => {
   it("is true for an unpaid Obrigação whose date has passed", () => {
-    expect(isOverdue({ date: "2026-04-10", amount: 470, paid: false }, TODAY))
-      .toBe(true);
+    expect(
+      isOverdue({ date: "2026-04-10", amount: 470, paid: false }, TODAY)
+    ).toBe(true);
   });
 
   it("is false once it is paid", () => {
-    expect(isOverdue({ date: "2026-04-10", amount: 470, paid: true }, TODAY))
-      .toBe(false);
+    expect(
+      isOverdue({ date: "2026-04-10", amount: 470, paid: true }, TODAY)
+    ).toBe(false);
   });
 
   // The cutoff is the caller's question, not the predicate's. Saldo and the
@@ -48,8 +46,9 @@ describe("isOverdue", () => {
   // today. The Aviso asks "as of yesterday", because a Conta due today still
   // has the whole day to be paid and calling it late at 08:00 is a lie.
   it("counts an Obrigação due on the cutoff itself", () => {
-    expect(isOverdue({ date: TODAY, amount: 470, paid: false }, TODAY))
-      .toBe(true);
+    expect(isOverdue({ date: TODAY, amount: 470, paid: false }, TODAY)).toBe(
+      true
+    );
   });
 
   it("excludes an Obrigação due today when the cutoff is yesterday", () => {
@@ -59,8 +58,9 @@ describe("isOverdue", () => {
   });
 
   it("is false for an unpaid Obrigação still in the future", () => {
-    expect(isOverdue({ date: "2026-04-20", amount: 470, paid: false }, TODAY))
-      .toBe(false);
+    expect(
+      isOverdue({ date: "2026-04-20", amount: 470, paid: false }, TODAY)
+    ).toBe(false);
   });
 });
 
@@ -134,9 +134,7 @@ describe("summarizeOverdue", () => {
       })
     );
     expect(summary.count).toBe(summary.rows.length);
-    expect(summary.total).toBe(
-      summary.rows.reduce((t, r) => t + r.amount, 0)
-    );
+    expect(summary.total).toBe(summary.rows.reduce((t, r) => t + r.amount, 0));
     expect(summary.total).toBe(5345);
   });
 

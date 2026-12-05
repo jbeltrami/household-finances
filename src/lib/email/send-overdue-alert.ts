@@ -78,8 +78,9 @@ export async function sendOverdueAlertForSpace(
     .single();
   if (!space) throw new Error("Space not found");
 
-  const { data: userResp, error: userErr } =
-    await admin.auth.admin.getUserById(space.created_by);
+  const { data: userResp, error: userErr } = await admin.auth.admin.getUserById(
+    space.created_by
+  );
   if (userErr || !userResp?.user) {
     throw new Error(`Failed to look up user: ${userErr?.message ?? "no user"}`);
   }

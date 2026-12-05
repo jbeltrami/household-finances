@@ -40,7 +40,9 @@ describe("summarizeMonth", () => {
 
     it("totals every Conta, paid or not", () => {
       const totals = summarizeMonth(
-        ledger({ bills: [bill("2026-04-05", 470, true), bill("2026-04-20", 1200)] })
+        ledger({
+          bills: [bill("2026-04-05", 470, true), bill("2026-04-20", 1200)],
+        })
       );
       expect(totals.bills.total).toBe(1670);
       expect(totals.bills.paid).toBe(470);
@@ -64,10 +66,7 @@ describe("summarizeMonth", () => {
     it("splits expected from received", () => {
       const totals = summarizeMonth(
         ledger({
-          income: [
-            income(19000, true),
-            income(2000, false),
-          ],
+          income: [income(19000, true), income(2000, false)],
         })
       );
       expect(totals.income).toEqual({
@@ -127,10 +126,7 @@ describe("summarizeMonth", () => {
     it("counts only Receitas actually received", () => {
       const totals = summarizeMonth(
         ledger({
-          income: [
-            income(19000, true),
-            income(2000, false),
-          ],
+          income: [income(19000, true), income(2000, false)],
         })
       );
       expect(totals.balance.netSoFar).toBe(19000);
@@ -220,10 +216,7 @@ describe("summarizeMonth", () => {
     it("puts the whole month together", () => {
       const totals = summarizeMonth(
         ledger({
-          income: [
-            income(19000, true),
-            income(2000, false),
-          ],
+          income: [income(19000, true), income(2000, false)],
           bills: [
             bill("2026-04-05", 470, true),
             bill("2026-04-10", 1200),
@@ -236,7 +229,11 @@ describe("summarizeMonth", () => {
           },
         })
       );
-      expect(totals.bills).toEqual({ total: 6545, paid: 3470, remaining: 3075 });
+      expect(totals.bills).toEqual({
+        total: 6545,
+        paid: 3470,
+        remaining: 3075,
+      });
       expect(totals.expenses.total).toBe(1300);
       expect(totals.income.total).toBe(21000);
       // 21000 - 6545 - 1300

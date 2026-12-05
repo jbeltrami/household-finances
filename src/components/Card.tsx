@@ -8,9 +8,7 @@ type Props = {
 // block of every section on the monthly view, bills page, etc.
 export default function Card({ children, className = "" }: Props) {
   return (
-    <div
-      className={`rounded-2xl border border-subtle bg-surface ${className}`}
-    >
+    <div className={`rounded-2xl border border-subtle bg-surface ${className}`}>
       {children}
     </div>
   );

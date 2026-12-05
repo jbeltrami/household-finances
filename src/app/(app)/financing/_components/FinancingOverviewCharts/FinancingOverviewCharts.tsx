@@ -42,7 +42,10 @@ function colorAt(index: number): string {
 // The two charts read the same months on the same axis: same data, same
 // ticks, same fixed Y-axis width, so a month sits at the same horizontal
 // position in both. They are the plan, not a record of past payments.
-export default function FinancingOverviewCharts({ series, currentMonth }: Props) {
+export default function FinancingOverviewCharts({
+  series,
+  currentMonth,
+}: Props) {
   if (series.months.length === 0) return null;
 
   return (
@@ -89,7 +92,10 @@ function OverviewChart({
       </div>
       <div className="mt-3 h-56 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={months} margin={{ top: 16, right: 8, bottom: 0, left: 0 }}>
+          <AreaChart
+            data={months}
+            margin={{ top: 16, right: 8, bottom: 0, left: 0 }}
+          >
             <CartesianGrid vertical={false} stroke="var(--color-subtle)" />
             <XAxis
               dataKey="month"
@@ -125,7 +131,9 @@ function OverviewChart({
                 // Zero outside the loan's own schedule, so the stack has a
                 // value to rest on; the tooltip reads the series itself and
                 // leaves those months out.
-                dataKey={(m: Month) => m.byFinancing[financing.id]?.[measure] ?? 0}
+                dataKey={(m: Month) =>
+                  m.byFinancing[financing.id]?.[measure] ?? 0
+                }
                 stackId="financings"
                 // Stepped in both charts. A Price parcela reads flat, a SAC
                 // one steps down, and the month a loan ends shows as a drop.
@@ -161,7 +169,11 @@ function OverviewChart({
   );
 }
 
-function Legend({ financings }: { financings: FinancingOverviewSeries["financings"] }) {
+function Legend({
+  financings,
+}: {
+  financings: FinancingOverviewSeries["financings"];
+}) {
   return (
     <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
       {financings.map((financing, i) => (
@@ -201,7 +213,9 @@ function MonthTooltip({
   // has ended is not worth a zero line.
   const present = financings.flatMap((financing, i) => {
     const point = month.byFinancing[financing.id];
-    return point ? [{ ...financing, color: colorAt(i), value: point[measure] }] : [];
+    return point
+      ? [{ ...financing, color: colorAt(i), value: point[measure] }]
+      : [];
   });
   const total = present.reduce((sum, p) => sum + p.value, 0);
 

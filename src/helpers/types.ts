@@ -61,7 +61,7 @@ export type ResolvedEntry = {
   id: string | null;
   space_id: string;
   template_id: string | null;
-  date: string;              // "YYYY-MM-DD"
+  date: string; // "YYYY-MM-DD"
   name: string;
   amount: number;
   currency: string;
@@ -73,7 +73,7 @@ export type ResolvedEntry = {
   paid: boolean;
   installments_covered: number;
   installmentProgress: InstallmentProgress | null;
-  icon: string | null;       // template's icon key (null for one-off entries)
+  icon: string | null; // template's icon key (null for one-off entries)
 };
 
 // --- Ledger DB shapes ---------------------------------------
@@ -98,7 +98,7 @@ export type EntryRow = {
   paid: boolean;
   skipped: boolean;
   installments_covered: number;
-  icon: string | null;       // one-off icon; bill exceptions usually leave null and inherit from template
+  icon: string | null; // one-off icon; bill exceptions usually leave null and inherit from template
 };
 
 export type TemplateRow = {
@@ -134,10 +134,10 @@ export type EditCheckResult =
 // fractions of monthly income; emergency_months and
 // freedom_annual_mult are multipliers applied to spending.
 export type IdealSettings = {
-  savings_rate: number;        // recommended savings  = income * rate
-  max_mortgage_rate: number;   // max housing payment  = income * rate
-  max_fixed_rate: number;      // max fixed expenses   = income * rate
-  emergency_months: number;    // emergency fund       = monthly spend * months
+  savings_rate: number; // recommended savings  = income * rate
+  max_mortgage_rate: number; // max housing payment  = income * rate
+  max_fixed_rate: number; // max fixed expenses   = income * rate
+  emergency_months: number; // emergency fund       = monthly spend * months
   freedom_annual_mult: number; // financial freedom    = annual spend * mult
 };
 
@@ -151,7 +151,7 @@ export type BucketAverages = {
   // parcela is exactly that and leaving it out understated the figure by
   // what is usually a household's largest fixed outflow.
   avgBills: number;
-  avgExpenses: number;  // one-off spending (template_id IS NULL)
+  avgExpenses: number; // one-off spending (template_id IS NULL)
   // The parcela alone, so the housing benchmark has something to compare
   // against. A subset of avgBills, not an addition to it.
   avgMortgage: number;

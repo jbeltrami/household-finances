@@ -111,7 +111,10 @@ describe("buildMonthItems", () => {
   it("leaves out an amortização dated outside the month, at either end", () => {
     const ledger = [
       hydrated({
-        extras: [extra("x1", "2026-02-28", 500), extra("x2", "2026-04-01", 500)],
+        extras: [
+          extra("x1", "2026-02-28", 500),
+          extra("x2", "2026-04-01", 500),
+        ],
       }),
     ];
     expect(buildMonthItems(ledger, 2026, 3).expenses).toEqual([]);
@@ -120,7 +123,10 @@ describe("buildMonthItems", () => {
   it("includes amortizações dated on the first and last day of the month", () => {
     const ledger = [
       hydrated({
-        extras: [extra("x1", "2026-03-01", 100), extra("x2", "2026-03-31", 200)],
+        extras: [
+          extra("x1", "2026-03-01", 100),
+          extra("x2", "2026-03-31", 200),
+        ],
       }),
     ];
     expect(buildMonthItems(ledger, 2026, 3).expenses.map((e) => e.id)).toEqual([
@@ -150,7 +156,12 @@ describe("buildMonthItems", () => {
             scheduleRow(1, "2026-02-10", 1000),
             scheduleRow(2, "2026-03-10", 420.55),
           ],
-          totals: { paid: 1420.55, interest: 0, principal: 3000, extra: 1579.45 },
+          totals: {
+            paid: 1420.55,
+            interest: 0,
+            principal: 3000,
+            extra: 1579.45,
+          },
         },
       }),
     ];
@@ -165,10 +176,7 @@ describe("buildMonthItems", () => {
       extras: [{ ...extra("x9", "2026-03-15", 300), financing_id: "fin-2" }],
     });
     const { bills, expenses } = buildMonthItems([hydrated(), second], 2026, 3);
-    expect(bills.map((b) => b.financingName)).toEqual([
-      "Apartamento",
-      "Carro",
-    ]);
+    expect(bills.map((b) => b.financingName)).toEqual(["Apartamento", "Carro"]);
     expect(expenses.map((e) => e.financingId)).toEqual(["fin-2"]);
   });
 

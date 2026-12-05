@@ -36,7 +36,10 @@ export async function createPayerInline(
     const trimmed = name.trim();
     if (!trimmed) return { error: "O nome é obrigatório", payer: null };
     if (trimmed.length < 2) {
-      return { error: "O nome precisa ter pelo menos 2 caracteres", payer: null };
+      return {
+        error: "O nome precisa ter pelo menos 2 caracteres",
+        payer: null,
+      };
     }
 
     const { spaceId } = session;
@@ -55,7 +58,10 @@ export async function createPayerInline(
           .update({ active: true })
           .eq("id", existing.id);
         if (error) {
-          return { error: `Falha ao reativar o pagador: ${error.message}`, payer: null };
+          return {
+            error: `Falha ao reativar o pagador: ${error.message}`,
+            payer: null,
+          };
         }
       }
       revalidatePath(settingsCategoriesUrl());
@@ -72,9 +78,15 @@ export async function createPayerInline(
 
     if (error) {
       if (error.code === UNIQUE_VIOLATION) {
-        return { error: `Já existe um pagador chamado "${trimmed}"`, payer: null };
+        return {
+          error: `Já existe um pagador chamado "${trimmed}"`,
+          payer: null,
+        };
       }
-      return { error: `Falha ao criar o pagador: ${error.message}`, payer: null };
+      return {
+        error: `Falha ao criar o pagador: ${error.message}`,
+        payer: null,
+      };
     }
 
     revalidatePath(settingsCategoriesUrl());

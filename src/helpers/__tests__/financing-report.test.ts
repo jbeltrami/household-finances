@@ -20,11 +20,7 @@ const financing: FinancingRow = {
   created_at: "2026-01-01T00:00:00Z",
 };
 
-function extra(
-  id: string,
-  date: string,
-  amount: number
-): ExtraPaymentRow {
+function extra(id: string, date: string, amount: number): ExtraPaymentRow {
   return {
     id,
     financing_id: "fin-1",
@@ -49,7 +45,10 @@ function ledger(
       financing: f,
       extras,
       paidNumbers: new Set(paid),
-      schedule: { rows: [], totals: { paid: 0, interest: 0, principal: 0, extra: 0 } },
+      schedule: {
+        rows: [],
+        totals: { paid: 0, interest: 0, principal: 0, extra: 0 },
+      },
     },
   ];
 }
@@ -160,9 +159,9 @@ describe("buildFinancingReport", () => {
   });
 
   it("reports a payoff date from the schedule as it stood that month", () => {
-    expect(buildFinancingReport(ledger(), 2026, 4).financings[0].payoffDate).toBe(
-      "2027-01-10"
-    );
+    expect(
+      buildFinancingReport(ledger(), 2026, 4).financings[0].payoffDate
+    ).toBe("2027-01-10");
   });
 
   it("returns nothing for an empty ledger", () => {

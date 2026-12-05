@@ -145,7 +145,9 @@ describe("buildFinancingOverview", () => {
         }),
       ];
       const overview = buildFinancingOverview(ledger, 2020, 6);
-      const perFinancing = ledger.map((h) => buildSummary(h).outstandingBalance);
+      const perFinancing = ledger.map(
+        (h) => buildSummary(h).outstandingBalance
+      );
       expect(perFinancing).toEqual([9000, 10500]);
       expect(overview.outstandingBalance).toBe(19500);
     });
@@ -206,17 +208,17 @@ describe("buildFinancingOverview", () => {
           paid: [1, 2, 3, 4, 5],
         }),
       ];
-      expect(buildFinancingOverview(ledger, 2020, 6).installmentsThisMonth).toBe(
-        1400
-      );
+      expect(
+        buildFinancingOverview(ledger, 2020, 6).installmentsThisMonth
+      ).toBe(1400);
     });
 
     it("leaves out a Vencida from an earlier month", () => {
       // Parcela 5 (May) is unpaid and Vencida; June's parcela is 6.
       const ledger = [hydrated({ paid: [1, 2, 3, 4] })];
-      expect(buildFinancingOverview(ledger, 2020, 6).installmentsThisMonth).toBe(
-        1000
-      );
+      expect(
+        buildFinancingOverview(ledger, 2020, 6).installmentsThisMonth
+      ).toBe(1000);
     });
 
     it("is zero in a month in which no loan has a parcela", () => {
@@ -224,9 +226,9 @@ describe("buildFinancingOverview", () => {
         hydrated({ id: "a" }),
         hydrated({ id: "b", scheduleRows: rows("2099-01", 12, 400) }),
       ];
-      expect(buildFinancingOverview(ledger, 2050, 6).installmentsThisMonth).toBe(
-        0
-      );
+      expect(
+        buildFinancingOverview(ledger, 2050, 6).installmentsThisMonth
+      ).toBe(0);
     });
   });
 
@@ -285,7 +287,9 @@ describe("buildFinancingOverview", () => {
 
     it("counts the interest and parcelas a reduce-term amortização removed", () => {
       const ledger = [
-        hydratedByEngine("a", "2020-01-10", [{ ...reduceTerm, date: "2020-01-10" }]),
+        hydratedByEngine("a", "2020-01-10", [
+          { ...reduceTerm, date: "2020-01-10" },
+        ]),
       ];
       expect(buildFinancingOverview(ledger, 2020, 6).savings).toEqual({
         hasExtras: true,
@@ -311,7 +315,9 @@ describe("buildFinancingOverview", () => {
 
     it("counts an amortização recorded for a future date", () => {
       const ledger = [
-        hydratedByEngine("a", "2099-01-10", [{ ...reduceTerm, date: "2099-01-10" }]),
+        hydratedByEngine("a", "2099-01-10", [
+          { ...reduceTerm, date: "2099-01-10" },
+        ]),
       ];
       expect(buildFinancingOverview(ledger, 2020, 6).savings).toEqual({
         hasExtras: true,
@@ -322,8 +328,12 @@ describe("buildFinancingOverview", () => {
 
     it("adds up the savings across loans", () => {
       const ledger = [
-        hydratedByEngine("a", "2020-01-10", [{ ...reduceTerm, date: "2020-01-10" }]),
-        hydratedByEngine("b", "2099-01-10", [{ ...reduceTerm, date: "2099-01-10" }]),
+        hydratedByEngine("a", "2020-01-10", [
+          { ...reduceTerm, date: "2020-01-10" },
+        ]),
+        hydratedByEngine("b", "2099-01-10", [
+          { ...reduceTerm, date: "2099-01-10" },
+        ]),
         hydratedByEngine("c", "2020-01-10"),
       ];
       expect(buildFinancingOverview(ledger, 2020, 6).savings).toEqual({
@@ -402,13 +412,19 @@ describe("buildFinancingOverview", () => {
 
     it("names the loans in ledger order", () => {
       const ledger = [
-        hydrated({ id: "b", name: "Carro", scheduleRows: rows("2099-01", 2, 100) }),
+        hydrated({
+          id: "b",
+          name: "Carro",
+          scheduleRows: rows("2099-01", 2, 100),
+        }),
         hydrated({ id: "a", name: "Apartamento" }),
       ];
-      expect(buildFinancingOverview(ledger, 2020, 6).series.financings).toEqual([
-        { id: "b", name: "Carro" },
-        { id: "a", name: "Apartamento" },
-      ]);
+      expect(buildFinancingOverview(ledger, 2020, 6).series.financings).toEqual(
+        [
+          { id: "b", name: "Carro" },
+          { id: "a", name: "Apartamento" },
+        ]
+      );
     });
 
     it("is empty for an empty ledger", () => {

@@ -27,7 +27,9 @@ describe("today is the São Paulo date", () => {
     });
 
     it("November is not locked", () => {
-      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(false);
+      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(
+        false
+      );
     });
 
     // Monday the 30th, not the Monday after UTC's Tuesday.
@@ -48,7 +50,9 @@ describe("today is the São Paulo date", () => {
     });
 
     it("November is locked", () => {
-      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(true);
+      expect(isMonthLocked({ year: 2026, month: 11, hasUnlock: false })).toBe(
+        true
+      );
     });
 
     it("a biweekly Conta on Mondays anchors on the next Monday", () => {

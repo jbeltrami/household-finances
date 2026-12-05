@@ -348,7 +348,7 @@ export async function getEntriesForMonth(
     template: TemplateRecurrence | null
   ): ResolvedCategory | null => {
     const id = resolveCategoryId(rowCategoryId, template?.category_id);
-    return id ? categoryById.get(id) ?? null : null;
+    return id ? (categoryById.get(id) ?? null) : null;
   };
 
   // 4. Compute total paid coverage per installment template. Needed
@@ -375,10 +375,7 @@ export async function getEntriesForMonth(
         tid,
         (paidCoveredByTemplate.get(tid) ?? 0) + covered
       );
-      paidRowsByTemplate.set(
-        tid,
-        (paidRowsByTemplate.get(tid) ?? 0) + 1
-      );
+      paidRowsByTemplate.set(tid, (paidRowsByTemplate.get(tid) ?? 0) + 1);
     }
   }
 
@@ -428,7 +425,7 @@ export async function getEntriesForMonth(
   for (const row of materialized) {
     if (row.skipped) continue;
     const template = row.template_id
-      ? templateById.get(row.template_id) ?? null
+      ? (templateById.get(row.template_id) ?? null)
       : null;
     fromMaterialized.push({
       id: row.id,

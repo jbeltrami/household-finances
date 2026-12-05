@@ -36,8 +36,8 @@ export default function MonthlyReportEmailToggle({ initialEnabled }: Props) {
             Enviar relatório mensal por e-mail
           </div>
           <div className="mt-1 text-xs text-muted">
-            No dia 1º de cada mês, receba um PDF com o resumo do mês anterior
-            no e-mail da sua conta Google.
+            No dia 1º de cada mês, receba um PDF com o resumo do mês anterior no
+            e-mail da sua conta Google.
           </div>
         </div>
         <input

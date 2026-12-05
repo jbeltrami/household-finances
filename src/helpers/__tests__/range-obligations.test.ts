@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  summarizeRangeObligations,
-  type RangeLedger,
-} from "../month-summary";
+import { summarizeRangeObligations, type RangeLedger } from "../month-summary";
 
 const empty: RangeLedger = {
   bills: [],

@@ -55,10 +55,7 @@ export async function updateBillTemplate(
         .eq("id", id)
         .single();
 
-      if (
-        existing?.biweekly_anchor &&
-        existing?.day_of_week === dayOfWeek
-      ) {
+      if (existing?.biweekly_anchor && existing?.day_of_week === dayOfWeek) {
         biweeklyAnchor = existing.biweekly_anchor as string;
       } else {
         biweeklyAnchor = computeBiweeklyAnchor(dayOfWeek);

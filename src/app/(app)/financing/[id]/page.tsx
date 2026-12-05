@@ -42,7 +42,7 @@ export default async function FinancingDetailPage({
   // been deactivated — CategorySelect renders it so saving is not destructive.
   const { outflow } = await getTaxonomy(supabase, spaceId);
   const currentCategory = financing.category_id
-    ? outflow.byId.get(financing.category_id) ?? null
+    ? (outflow.byId.get(financing.category_id) ?? null)
     : null;
 
   const summary = buildSummary(hydrated);
@@ -62,8 +62,8 @@ export default async function FinancingDetailPage({
           <h1 className="text-2xl font-semibold text-fg">{financing.name}</h1>
           <p className="mt-1 text-sm text-muted">
             {systemLabel(financing.amortization_system)} ·{" "}
-            {financing.interest_rate}% {ratePeriodLabel(financing.rate_period)} ·
-            início em {formatYmd(financing.start_date)}
+            {financing.interest_rate}% {ratePeriodLabel(financing.rate_period)}{" "}
+            · início em {formatYmd(financing.start_date)}
           </p>
         </div>
         <DeactivateFinancingButton financingId={financing.id} />

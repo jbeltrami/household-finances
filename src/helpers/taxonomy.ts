@@ -97,7 +97,9 @@ export async function countCategoryReferences(
         .select("id", { count: "exact", head: true })
         .eq("category_id", categoryId);
       if (error) {
-        throw new Error(`Falha ao verificar uso da categoria: ${error.message}`);
+        throw new Error(
+          `Falha ao verificar uso da categoria: ${error.message}`
+        );
       }
       return count ?? 0;
     })
@@ -196,7 +198,10 @@ export type Taxonomy = {
   payers: PayerLookup;
 };
 
-function splitCategories(all: CategoryRow[], kind: CategoryKind): CategoryLookup {
+function splitCategories(
+  all: CategoryRow[],
+  kind: CategoryKind
+): CategoryLookup {
   const ofKind = all.filter((c) => c.kind === kind);
   return {
     active: ofKind.filter((c) => c.active).sort(byName),

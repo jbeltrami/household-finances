@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import BillIcon from '@/components/BillIcon';
-import CategoryChip from '@/components/CategoryChip';
-import CurrencyInput from '@/components/CurrencyInput/CurrencyInput';
-import { brlFormatter } from '@/helpers/format';
-import { Pencil, RotateCcw, SkipForward } from 'lucide-react';
-import { useState, useTransition } from 'react';
-import { isYmdInRange, type DayRange } from '@/helpers/day-range';
-import type { EntryMutationTarget, EntryRow } from '../../_types';
+import BillIcon from "@/components/BillIcon";
+import CategoryChip from "@/components/CategoryChip";
+import CurrencyInput from "@/components/CurrencyInput/CurrencyInput";
+import { brlFormatter } from "@/helpers/format";
+import { Pencil, RotateCcw, SkipForward } from "lucide-react";
+import { useState, useTransition } from "react";
+import { isYmdInRange, type DayRange } from "@/helpers/day-range";
+import type { EntryMutationTarget, EntryRow } from "../../_types";
 import {
   deleteEntry,
   overrideEntryAmount,
   skipEntryOccurrence,
   toggleEntryPaid,
-} from '../../actions';
+} from "../../actions";
 
 type Props = {
   entry: EntryRow;
@@ -24,9 +24,9 @@ type Props = {
 };
 
 function targetFor(entry: EntryRow): EntryMutationTarget {
-  if (entry.id != null) return { kind: 'materialized', entryId: entry.id };
+  if (entry.id != null) return { kind: "materialized", entryId: entry.id };
   return {
-    kind: 'virtual',
+    kind: "virtual",
     templateId: entry.template_id!,
     date: entry.date,
   };
@@ -35,7 +35,7 @@ function targetFor(entry: EntryRow): EntryMutationTarget {
 // Render only the day-and-month portion of a YYYY-MM-DD string, e.g. "14/05".
 // Used for the compact "Vence em DD/MM" label.
 function formatShortDate(ymd: string): string {
-  const [, m, d] = ymd.split('-');
+  const [, m, d] = ymd.split("-");
   return `${d}/${m}`;
 }
 
@@ -67,7 +67,7 @@ export default function BillInstanceRow({
         targetFor(entry),
         !entry.paid,
         entry.paid ? 1 : covered,
-        new FormData(),
+        new FormData()
       );
     });
   };
@@ -78,7 +78,7 @@ export default function BillInstanceRow({
       const result = await overrideEntryAmount(
         targetFor(entry),
         { error: null },
-        formData,
+        formData
       );
       if (result.error) {
         setUpdateError(result.error);
@@ -132,7 +132,8 @@ export default function BillInstanceRow({
       <li className="px-3 py-3">
         <form
           action={handleUpdate}
-          className="flex flex-wrap items-center gap-2">
+          className="flex flex-wrap items-center gap-2"
+        >
           <CurrencyInput
             name="amount"
             required
@@ -144,14 +145,16 @@ export default function BillInstanceRow({
           <button
             type="submit"
             disabled={isUpdating}
-            className="btn-primary py-1.5 text-xs">
-            {isUpdating ? 'Salvando…' : 'Salvar'}
+            className="btn-primary py-1.5 text-xs"
+          >
+            {isUpdating ? "Salvando…" : "Salvar"}
           </button>
           <button
             type="button"
             onClick={handleCancel}
             disabled={isUpdating}
-            className="btn-ghost py-1.5 text-xs">
+            className="btn-ghost py-1.5 text-xs"
+          >
             Cancelar
           </button>
         </form>
@@ -167,9 +170,10 @@ export default function BillInstanceRow({
   return (
     <li
       className={
-        'flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 ' +
-        (isHighlighted ? 'bg-accent-soft' : '')
-      }>
+        "flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 " +
+        (isHighlighted ? "bg-accent-soft" : "")
+      }
+    >
       {entry.category ? (
         <CategoryChip
           icon={entry.icon ?? entry.category.icon}
@@ -179,7 +183,8 @@ export default function BillInstanceRow({
       ) : (
         <span
           className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-fg"
-          aria-hidden="true">
+          aria-hidden="true"
+        >
           <BillIcon iconKey={entry.icon} className="h-4 w-4" />
         </span>
       )}
@@ -190,7 +195,8 @@ export default function BillInstanceRow({
           {progressBadge && (
             <span
               className="shrink-0 rounded-full bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium text-muted"
-              title="Parcelas pagas / total">
+              title="Parcelas pagas / total"
+            >
               {progressBadge}
             </span>
           )}
@@ -199,11 +205,11 @@ export default function BillInstanceRow({
           <p className="text-xs text-muted">
             {entry.category?.name}
             {entry.category && entry.paid && entry.installments_covered > 1
-              ? ' · '
-              : ''}
+              ? " · "
+              : ""}
             {entry.paid && entry.installments_covered > 1
               ? `×${entry.installments_covered} parcelas neste mês`
-              : ''}
+              : ""}
           </p>
         )}
       </div>
@@ -239,7 +245,8 @@ export default function BillInstanceRow({
                 onClick={() => handleTogglePaid(maxCover)}
                 disabled={isToggling}
                 className="btn-ghost px-1.5 py-0.5 text-xs"
-                title={`Pagar todas as ${maxCover} restantes`}>
+                title={`Pagar todas as ${maxCover} restantes`}
+              >
                 todas
               </button>
             )}
@@ -247,8 +254,8 @@ export default function BillInstanceRow({
         )}
 
         {noEdit ? (
-          <span className={entry.paid ? 'pill-paid' : 'pill-pending'}>
-            {entry.paid ? 'Pago' : 'Pendente'}
+          <span className={entry.paid ? "pill-paid" : "pill-pending"}>
+            {entry.paid ? "Pago" : "Pendente"}
           </span>
         ) : (
           <button
@@ -256,11 +263,12 @@ export default function BillInstanceRow({
             onClick={() => handleTogglePaid()}
             disabled={isToggling}
             className={
-              (entry.paid ? 'pill-paid' : 'pill-pending') +
-              ' transition-opacity hover:opacity-80 disabled:animate-pulse'
+              (entry.paid ? "pill-paid" : "pill-pending") +
+              " transition-opacity hover:opacity-80 disabled:animate-pulse"
             }
-            title={entry.paid ? 'Marcar como pendente' : 'Marcar como pago'}>
-            {isToggling ? '…' : entry.paid ? 'Pago' : 'Pendente'}
+            title={entry.paid ? "Marcar como pendente" : "Marcar como pago"}
+          >
+            {isToggling ? "…" : entry.paid ? "Pago" : "Pendente"}
           </button>
         )}
 
@@ -271,7 +279,8 @@ export default function BillInstanceRow({
               onClick={() => setEditing(true)}
               className="rounded-md p-1 text-muted hover:bg-surface-2 hover:text-fg"
               aria-label="Editar valor"
-              data-tooltip="Editar valor">
+              data-tooltip="Editar valor"
+            >
               <Pencil className="h-4 w-4" strokeWidth={2} />
             </button>
             {!entry.paid && (
@@ -281,7 +290,8 @@ export default function BillInstanceRow({
                 disabled={isSkipping}
                 className="rounded-md p-1 text-muted hover:bg-surface-2 hover:text-fg disabled:opacity-50"
                 aria-label="Ignorar esta ocorrência"
-                data-tooltip="Ignorar esta ocorrência">
+                data-tooltip="Ignorar esta ocorrência"
+              >
                 <SkipForward className="h-4 w-4" strokeWidth={2} />
               </button>
             )}
@@ -292,7 +302,8 @@ export default function BillInstanceRow({
                 disabled={isReverting}
                 className="rounded-md p-1 text-muted hover:bg-surface-2 hover:text-danger disabled:opacity-50"
                 aria-label="Reverter valor sobrescrito"
-                data-tooltip="Voltar ao valor padrão">
+                data-tooltip="Voltar ao valor padrão"
+              >
                 <RotateCcw className="h-4 w-4" strokeWidth={2} />
               </button>
             )}

@@ -21,9 +21,7 @@ export default function WindowSelector({ selected }: Props) {
             aria-current={active ? "page" : undefined}
             className={
               "rounded-md px-3 py-1.5 text-sm font-medium transition-colors " +
-              (active
-                ? "bg-surface-2 text-fg"
-                : "text-muted hover:text-fg")
+              (active ? "bg-surface-2 text-fg" : "text-muted hover:text-fg")
             }
           >
             {months} meses

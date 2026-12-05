@@ -143,7 +143,9 @@ export default function RangeTotalCard({
           </div>
 
           {summary.count === 0 ? (
-            <p className="mt-4 text-sm text-muted">{capitalize(nothingDue(range))}.</p>
+            <p className="mt-4 text-sm text-muted">
+              {capitalize(nothingDue(range))}.
+            </p>
           ) : (
             <>
               <p className="mt-4 text-xs text-muted">

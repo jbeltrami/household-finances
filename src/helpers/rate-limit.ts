@@ -26,10 +26,7 @@ export type RateLimitVerdict =
 //
 // `sentAt` may contain anything — older sends, and sends the cron made, since
 // both kinds share one table. Filtering is this function's job.
-export function checkSendWindow(
-  sentAt: Date[],
-  now: Date
-): RateLimitVerdict {
+export function checkSendWindow(sentAt: Date[], now: Date): RateLimitVerdict {
   const cutoff = now.getTime() - WINDOW_MS;
 
   // Strictly greater: a send exactly an hour old has left the window, so a

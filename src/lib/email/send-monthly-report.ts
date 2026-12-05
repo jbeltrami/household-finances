@@ -38,12 +38,11 @@ export async function sendMonthlyReportForId(
 
   // Look up the owner via Supabase's admin auth API so we can fetch
   // email + display name without a user session.
-  const { data: userResp, error: userErr } =
-    await admin.auth.admin.getUserById(space.created_by);
+  const { data: userResp, error: userErr } = await admin.auth.admin.getUserById(
+    space.created_by
+  );
   if (userErr || !userResp?.user) {
-    throw new Error(
-      `Failed to look up user: ${userErr?.message ?? "no user"}`
-    );
+    throw new Error(`Failed to look up user: ${userErr?.message ?? "no user"}`);
   }
 
   const userEmail = userResp.user.email;

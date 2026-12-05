@@ -114,7 +114,11 @@ export function toAmortizationInput(f: FinancingRow): AmortizationInput {
 }
 
 function toExtraInputs(extras: ExtraPaymentRow[]): ExtraPaymentInput[] {
-  return extras.map((e) => ({ date: e.date, amount: e.amount, effect: e.effect }));
+  return extras.map((e) => ({
+    date: e.date,
+    amount: e.amount,
+    effect: e.effect,
+  }));
 }
 
 // Build the computed schedule for a stored financing + its extra payments.
@@ -320,7 +324,11 @@ export function buildFinancingReport(
   const installmentRows: ReportFoldRow[] = [];
   const extraRows: ReportFoldRow[] = [];
 
-  for (const { financing: f, extras: allExtras, paidNumbers: paidSet } of ledger) {
+  for (const {
+    financing: f,
+    extras: allExtras,
+    paidNumbers: paidSet,
+  } of ledger) {
     // Financings that hadn't started by the report month don't belong in it.
     if (f.start_date > monthEnd) continue;
 
@@ -468,7 +476,11 @@ export async function getFinancingMonthItems(
   year: number,
   month: number
 ): Promise<{ bills: MortgageBillItem[]; expenses: MortgageExpenseItem[] }> {
-  return buildMonthItems(await getFinancingLedger(supabase, spaceId), year, month);
+  return buildMonthItems(
+    await getFinancingLedger(supabase, spaceId),
+    year,
+    month
+  );
 }
 
 // --- Projection: the overview of every loan ------------------
@@ -745,5 +757,9 @@ export async function getFinancingSpendForRange(
   start: string,
   end: string
 ): Promise<FinancingSpendRow[]> {
-  return buildSpendRows(await getFinancingLedger(supabase, spaceId), start, end);
+  return buildSpendRows(
+    await getFinancingLedger(supabase, spaceId),
+    start,
+    end
+  );
 }

@@ -11,7 +11,11 @@ type Props = {
   summary: FinancingSummary;
 };
 
-export default function FinancingCard({ categoryName, financing, summary }: Props) {
+export default function FinancingCard({
+  categoryName,
+  financing,
+  summary,
+}: Props) {
   const pct =
     summary.total > 0
       ? Math.round((summary.paidCount / summary.total) * 100)

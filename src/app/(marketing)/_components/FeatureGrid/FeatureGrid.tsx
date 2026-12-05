@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  CalendarDays,
-  Receipt,
-  ShoppingBag,
-  TrendingUp,
-} from "lucide-react";
+import { CalendarDays, Receipt, ShoppingBag, TrendingUp } from "lucide-react";
 
 type Feature = {
   icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;

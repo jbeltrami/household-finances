@@ -27,8 +27,7 @@ export default function ColorPicker({
   useEffect(() => {
     const form = rootRef.current?.closest("form");
     if (!form) return;
-    const onReset = () =>
-      setSelected(defaultValue ?? DEFAULT_CATEGORY_COLOR);
+    const onReset = () => setSelected(defaultValue ?? DEFAULT_CATEGORY_COLOR);
     form.addEventListener("reset", onReset);
     return () => form.removeEventListener("reset", onReset);
   }, [defaultValue]);
@@ -50,7 +49,9 @@ export default function ColorPicker({
               className={
                 "flex h-7 w-7 items-center justify-center rounded-full transition-transform " +
                 option.swatch +
-                (isActive ? " ring-2 ring-fg ring-offset-2 ring-offset-surface" : " hover:scale-110")
+                (isActive
+                  ? " ring-2 ring-fg ring-offset-2 ring-offset-surface"
+                  : " hover:scale-110")
               }
             >
               {isActive && (

@@ -13,7 +13,7 @@
   --color-accent: #059669;
   --color-accent-soft: rgba(5, 150, 105, 0.12);
   --color-danger: #dc2626;
-  --color-danger-soft: rgba(220, 38, 38, 0.10);
+  --color-danger-soft: rgba(220, 38, 38, 0.1);
   --color-warn: #d97706;
   --color-warn-soft: rgba(217, 119, 6, 0.12);
   /* Chart series, in the order loans take them. A series colour says which
@@ -189,4 +189,3 @@ body {
   z-index: 50;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
-

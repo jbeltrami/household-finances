@@ -81,7 +81,8 @@ export async function updateEntry(
       .update(patch)
       .eq("id", entryId);
 
-    if (error) return { error: `Falha ao atualizar o lançamento: ${error.message}` };
+    if (error)
+      return { error: `Falha ao atualizar o lançamento: ${error.message}` };
 
     revalidatePath(monthUrl(check.year, check.month));
     return { error: null };

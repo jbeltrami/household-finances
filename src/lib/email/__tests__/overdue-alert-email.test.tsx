@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  alertSubject,
-  renderOverdueAlertEmail,
-} from "../OverdueAlertEmail";
+import { alertSubject, renderOverdueAlertEmail } from "../OverdueAlertEmail";
 import type { AlertRow } from "@/helpers/alerts";
 
 const rows: AlertRow[] = [

@@ -19,10 +19,7 @@ export async function deleteEntry(entryId: string): Promise<void> {
   const check = await checkEntryEditable(supabase, entryId);
   if (!check.ok) throw new Error(check.error);
 
-  const { error } = await supabase
-    .from("entries")
-    .delete()
-    .eq("id", entryId);
+  const { error } = await supabase.from("entries").delete().eq("id", entryId);
 
   if (error) throw new Error(`Falha ao excluir o lançamento: ${error.message}`);
 

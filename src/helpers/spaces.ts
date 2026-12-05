@@ -17,13 +17,13 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // trip. Dedup is keyed on the supabase argument identity —
 // createClient is also cache()-wrapped, so per-request callers
 // receive the same client instance.
-export const getPersonalSpaceId = cache(async (
-  supabase: SupabaseClient
-): Promise<string | null> => {
-  const { data } = await supabase
-    .from("spaces")
-    .select("id")
-    .limit(1)
-    .single();
-  return data?.id ?? null;
-});
+export const getPersonalSpaceId = cache(
+  async (supabase: SupabaseClient): Promise<string | null> => {
+    const { data } = await supabase
+      .from("spaces")
+      .select("id")
+      .limit(1)
+      .single();
+    return data?.id ?? null;
+  }
+);

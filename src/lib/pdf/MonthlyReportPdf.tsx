@@ -157,7 +157,11 @@ const payoffLabel = (ymd: string) => {
   return `${m}/${y}`;
 };
 
-function FinancingSection({ financings }: { financings: FinancingReportRow[] }) {
+function FinancingSection({
+  financings,
+}: {
+  financings: FinancingReportRow[];
+}) {
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>Financiamentos</Text>
@@ -270,8 +274,16 @@ function IncomeRows({ entries }: { entries: ReportIncomeRow[] }) {
 }
 
 function MonthlyReportPdf({ data, generatedAt }: Props) {
-  const { spaceName, year, month, bills, expenses, income, financings, totals } =
-    data;
+  const {
+    spaceName,
+    year,
+    month,
+    bills,
+    expenses,
+    income,
+    financings,
+    totals,
+  } = data;
   const monthLabel = capitalize(formatMonthLabel(year, month));
   const generatedLabel = new Intl.DateTimeFormat("pt-BR", {
     day: "2-digit",

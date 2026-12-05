@@ -50,7 +50,10 @@ export type Schedule = {
 
 // Convert the entered rate to a monthly fraction. Annual rates use the
 // effective (compound) conversion, the Brazilian convention for SAC/Price.
-export function monthlyRate(ratePercent: number, ratePeriod: RatePeriod): number {
+export function monthlyRate(
+  ratePercent: number,
+  ratePeriod: RatePeriod
+): number {
   const r = ratePercent / 100;
   if (ratePeriod === "monthly") return r;
   return Math.pow(1 + r, 1 / 12) - 1;
@@ -119,7 +122,10 @@ export function buildSchedule(
     // Apply every extra payment due on/before this installment's date that
     // hasn't been applied yet (pre-first-installment extras land here too).
     let extraApplied = 0;
-    while (extraIdx < sortedExtras.length && sortedExtras[extraIdx].date <= date) {
+    while (
+      extraIdx < sortedExtras.length &&
+      sortedExtras[extraIdx].date <= date
+    ) {
       const e = sortedExtras[extraIdx];
       extraIdx += 1;
 

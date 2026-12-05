@@ -134,8 +134,7 @@ export function summarizeMonth(ledger: MonthLedger): MonthTotals {
       netExpected: totalIncome - totalBills - totalExpenses,
       // Money that should already have left the account: what was paid, plus
       // what was due and wasn't. Despesas are all already gone by definition.
-      netSoFar:
-        receivedIncome - paidBills - overdueUnpaidBills - totalExpenses,
+      netSoFar: receivedIncome - paidBills - overdueUnpaidBills - totalExpenses,
     },
   };
 }

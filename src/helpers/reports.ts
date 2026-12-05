@@ -120,9 +120,9 @@ export async function getMonthlyReportData(
     id: i.id as string,
     name: incomeDisplayLabel({
       name: (i.name as string | null) ?? null,
-      payer: i.payer_id ? payerById.get(i.payer_id as string) ?? null : null,
+      payer: i.payer_id ? (payerById.get(i.payer_id as string) ?? null) : null,
       category: i.category_id
-        ? incomeCategoryById.get(i.category_id as string) ?? null
+        ? (incomeCategoryById.get(i.category_id as string) ?? null)
         : null,
     }),
     amount: Number(i.amount),

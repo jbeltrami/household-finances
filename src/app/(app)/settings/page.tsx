@@ -85,7 +85,10 @@ export default async function SpaceSettingsPage() {
                 Gerencie como suas receitas e saídas são agrupadas
               </span>
             </span>
-            <ChevronRight className="h-5 w-5 shrink-0 text-muted" strokeWidth={2} />
+            <ChevronRight
+              className="h-5 w-5 shrink-0 text-muted"
+              strokeWidth={2}
+            />
           </Link>
         </Card>
         <MonthlyReportEmailToggle initialEnabled={emailEnabled} />

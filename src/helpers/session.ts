@@ -31,16 +31,18 @@ const NOT_AUTHENTICATED = "Não autenticado";
 // Wrapped in React.cache so several callers in one request — the page, the
 // navbar, an action — share a single round trip, the way the space lookup it
 // replaces already did.
-const lookup = cache(async (supabase: SupabaseClient): Promise<Session | null> => {
-  const { data } = await supabase
-    .from("spaces")
-    .select("id, created_by")
-    .limit(1)
-    .maybeSingle();
+const lookup = cache(
+  async (supabase: SupabaseClient): Promise<Session | null> => {
+    const { data } = await supabase
+      .from("spaces")
+      .select("id, created_by")
+      .limit(1)
+      .maybeSingle();
 
-  if (!data) return null;
-  return { userId: data.created_by as string, spaceId: data.id as string };
-});
+    if (!data) return null;
+    return { userId: data.created_by as string, spaceId: data.id as string };
+  }
+);
 
 // For actions rendered against a form, which return their error as state so
 // it can appear inline. Callers that carry extra fields in their state add

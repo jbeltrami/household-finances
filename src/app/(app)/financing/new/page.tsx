@@ -24,7 +24,9 @@ export default async function NewFinancingPage() {
         Financiamentos
       </Link>
 
-      <h1 className="mt-4 text-2xl font-semibold text-fg">Novo financiamento</h1>
+      <h1 className="mt-4 text-2xl font-semibold text-fg">
+        Novo financiamento
+      </h1>
       <p className="mt-1 text-sm text-muted">
         Preencha os dados para simular a tabela de amortização. Quando estiver
         certo, salve para acompanhá-lo mês a mês.

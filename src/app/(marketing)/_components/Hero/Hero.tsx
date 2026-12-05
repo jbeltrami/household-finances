@@ -23,7 +23,10 @@ function SummaryCard() {
       </div>
       <dl className="mt-5 space-y-3">
         {rows.map((row) => (
-          <div key={row.label} className="flex items-center justify-between text-sm">
+          <div
+            key={row.label}
+            className="flex items-center justify-between text-sm"
+          >
             <dt className="text-muted">{row.label}</dt>
             <dd
               className={

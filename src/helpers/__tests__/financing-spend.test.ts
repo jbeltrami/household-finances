@@ -100,11 +100,14 @@ describe("buildFinancingSpendRows", () => {
     });
 
     it("filters extras by the same range", () => {
-      const out = rows([], [
-        { id: "x1", date: "2025-05-01", amount: 1 },
-        { id: "x2", date: "2026-05-01", amount: 2 },
-        { id: "x3", date: "2027-05-01", amount: 3 },
-      ]);
+      const out = rows(
+        [],
+        [
+          { id: "x1", date: "2025-05-01", amount: 1 },
+          { id: "x2", date: "2026-05-01", amount: 2 },
+          { id: "x3", date: "2027-05-01", amount: 3 },
+        ]
+      );
 
       expect(out.map((r) => r.amount)).toEqual([2]);
     });
@@ -125,10 +128,13 @@ describe("buildFinancingSpendRows", () => {
     });
 
     it("gives every row a stable, unique id", () => {
-      const out = rows([2, 3, 4], [
-        { id: "x1", date: "2026-05-01", amount: 1 },
-        { id: "x2", date: "2026-06-01", amount: 2 },
-      ]);
+      const out = rows(
+        [2, 3, 4],
+        [
+          { id: "x1", date: "2026-05-01", amount: 1 },
+          { id: "x2", date: "2026-06-01", amount: 2 },
+        ]
+      );
       const ids = out.map((r) => r.id);
 
       expect(new Set(ids).size).toBe(ids.length);
@@ -137,7 +143,9 @@ describe("buildFinancingSpendRows", () => {
     });
 
     it("returns nothing for a financing with no activity in range", () => {
-      expect(rows([1, 5], [{ id: "x", date: "2020-01-01", amount: 1 }])).toEqual([]);
+      expect(
+        rows([1, 5], [{ id: "x", date: "2020-01-01", amount: 1 }])
+      ).toEqual([]);
     });
   });
 });

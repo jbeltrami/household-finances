@@ -4,7 +4,10 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { requireSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
-import { installmentPaymentPatch, writeOccurrence } from "@/helpers/occurrences";
+import {
+  installmentPaymentPatch,
+  writeOccurrence,
+} from "@/helpers/occurrences";
 import { readContaFacts } from "./_helpers";
 import type { EntryMutationTarget } from "@/helpers/types";
 
