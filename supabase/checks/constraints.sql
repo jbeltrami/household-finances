@@ -41,13 +41,20 @@ insert into auth.users (id, email)
 values ('00000000-0000-0000-0000-0000000000c2', 'other@example.test');
 
 -- Runs `stmt` and raises unless Postgres refuses it with a foreign-key
--- violation.
-create function pg_temp.expect_fk_refusal(label text, stmt text)
+-- violation on constraint `fk`. The app reads some constraint names (see
+-- src/lib/supabase/errors.ts), so a rename must fail here.
+create function pg_temp.expect_fk_refusal(label text, fk text, stmt text)
 returns void language plpgsql as $$
+declare
+  refused_by text;
 begin
   begin
     execute stmt;
   exception when foreign_key_violation then
+    get stacked diagnostics refused_by = constraint_name;
+    if refused_by <> fk then
+      raise exception 'FAIL: % refused by %, expected %', label, refused_by, fk;
+    end if;
     raise notice 'ok: % refused', label;
     return;
   end;
@@ -83,36 +90,45 @@ begin
   returning id into their_fin;
 
   -- Cross-space Categoria, on every table that takes one.
-  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Despesa', format(
+  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Despesa',
+    'entries_category_id_fkey', format(
     'insert into public.entries (space_id, date, name, amount, category_id) values (%L, ''2026-01-10'', ''x'', 1, %L)',
     mine, their_out));
-  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Conta', format(
+  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Conta',
+    'recurring_bill_templates_category_id_fkey', format(
     'insert into public.recurring_bill_templates (space_id, name, default_amount, category_id) values (%L, ''x'', 1, %L)',
     mine, their_out));
-  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Financiamento', format(
+  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Financiamento',
+    'financings_category_id_fkey', format(
     'update public.financings set category_id = %L where id = %L', their_out, my_fin));
-  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Receita', format(
+  perform pg_temp.expect_fk_refusal('a cross-space Categoria on a Receita',
+    'income_entries_category_id_fkey', format(
     'insert into public.income_entries (space_id, expected_date, name, amount, category_id) values (%L, ''2026-01-10'', ''x'', 1, %L)',
     mine, their_in));
 
   -- Wrong-direction Categoria, both ways.
-  perform pg_temp.expect_fk_refusal('an outflow Categoria on a Receita', format(
+  perform pg_temp.expect_fk_refusal('an outflow Categoria on a Receita',
+    'income_entries_category_id_fkey', format(
     'insert into public.income_entries (space_id, expected_date, name, amount, category_id) values (%L, ''2026-01-10'', ''x'', 1, %L)',
     mine, my_out));
-  perform pg_temp.expect_fk_refusal('an income Categoria on a Despesa', format(
+  perform pg_temp.expect_fk_refusal('an income Categoria on a Despesa',
+    'entries_category_id_fkey', format(
     'insert into public.entries (space_id, date, name, amount, category_id) values (%L, ''2026-01-10'', ''x'', 1, %L)',
     mine, my_in));
 
   -- Cross-space Pagador.
-  perform pg_temp.expect_fk_refusal('a cross-space Pagador on a Receita', format(
+  perform pg_temp.expect_fk_refusal('a cross-space Pagador on a Receita',
+    'income_entries_payer_id_fkey', format(
     'insert into public.income_entries (space_id, expected_date, name, amount, payer_id) values (%L, ''2026-01-10'', ''x'', 1, %L)',
     mine, their_payer));
 
   -- Cross-space Financiamento child rows.
-  perform pg_temp.expect_fk_refusal('an amortização on another space''s Financiamento', format(
+  perform pg_temp.expect_fk_refusal('an amortização on another space''s Financiamento',
+    'financing_extra_payments_financing_id_fkey', format(
     'insert into public.financing_extra_payments (space_id, financing_id, date, amount, effect) values (%L, %L, ''2026-02-10'', 1, ''reduce_term'')',
     mine, their_fin));
-  perform pg_temp.expect_fk_refusal('a parcela mark on another space''s Financiamento', format(
+  perform pg_temp.expect_fk_refusal('a parcela mark on another space''s Financiamento',
+    'financing_installment_payments_financing_id_fkey', format(
     'insert into public.financing_installment_payments (space_id, financing_id, installment_number) values (%L, %L, 1)',
     mine, their_fin));
 
@@ -146,6 +162,33 @@ begin
     raise exception 'FAIL: deleting a Categoria and Pagador did not leave the Receita intact';
   end if;
   raise notice 'ok: deleting a Categoria or Pagador in use clears only the reference';
+end $$;
+
+-- ADR 0005: every table that references a Categoria carries a fixed
+-- category_kind and a key on (space_id, category_id, category_kind).
+do $$
+declare
+  t text;
+begin
+  for t in
+    select c.table_name from information_schema.columns c
+    where c.table_schema = 'public' and c.column_name = 'category_id'
+  loop
+    if not exists (
+      select 1 from pg_constraint k
+      where k.conrelid = format('public.%I', t)::regclass
+        and k.contype = 'f'
+        and k.confrelid = 'public.categories'::regclass
+        and k.conkey = array[
+          (select attnum from pg_attribute where attrelid = k.conrelid and attname = 'space_id'),
+          (select attnum from pg_attribute where attrelid = k.conrelid and attname = 'category_id'),
+          (select attnum from pg_attribute where attrelid = k.conrelid and attname = 'category_kind')
+        ]::int2[]
+    ) then
+      raise exception 'FAIL: public.% references categories without (space_id, category_id, category_kind); see docs/adr/0005. Also add it to REFERENCING_TABLES in src/helpers/taxonomy.ts', t;
+    end if;
+  end loop;
+  raise notice 'ok: every category_id carries space and direction';
 end $$;
 
 rollback;

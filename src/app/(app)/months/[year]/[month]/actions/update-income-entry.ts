@@ -5,7 +5,11 @@ import { createClient } from "@/lib/supabase/server";
 import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkIncomeEntryEditable } from "@/helpers/lock";
-import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
+import {
+  FOREIGN_KEY_VIOLATION,
+  INCOME_PAYER_FK,
+  plainFailure,
+} from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Update income entry name and/or amount. Date edits go through a
@@ -53,7 +57,7 @@ export async function updateIncomeEntry(
 
     if (error?.code === FOREIGN_KEY_VIOLATION) {
       return {
-        error: error.message.includes("payer_id_fkey")
+        error: error.message.includes(INCOME_PAYER_FK)
           ? "Pagador inválido"
           : "Categoria inválida",
       };

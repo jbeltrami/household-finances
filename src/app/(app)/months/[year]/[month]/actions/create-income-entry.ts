@@ -6,7 +6,11 @@ import { resolveSession } from "@/helpers/session";
 import { monthUrl } from "@/helpers/paths";
 import { checkDateEditable } from "@/helpers/lock";
 import { todayYmd } from "@/helpers/date";
-import { FOREIGN_KEY_VIOLATION, plainFailure } from "@/lib/supabase/errors";
+import {
+  FOREIGN_KEY_VIOLATION,
+  INCOME_PAYER_FK,
+  plainFailure,
+} from "@/lib/supabase/errors";
 import { type FormState } from "../form-state";
 
 // Create an income entry. Routes by `expected_date`, not the viewed
@@ -71,7 +75,7 @@ export async function createIncomeEntry(
 
     if (error?.code === FOREIGN_KEY_VIOLATION) {
       return {
-        error: error.message.includes("payer_id_fkey")
+        error: error.message.includes(INCOME_PAYER_FK)
           ? "Pagador inválido"
           : "Categoria inválida",
       };

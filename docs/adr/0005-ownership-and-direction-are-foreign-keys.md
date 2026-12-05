@@ -53,6 +53,7 @@ forgets. This is exactly the drift ADR 0003 exists to rule out.
 
 - A new table that references a Categoria needs its own fixed `category_kind`
   column and a composite key, not a bare `category_id` key.
+  `supabase/checks/constraints.sql` fails until it has both.
 - Migration 0018 repairs no data. A row that already breaks a rule makes it
   fail; `supabase/checks/0018_preflight.sql` lists such rows beforehand.
 - `supabase/checks/constraints.sql` proves each refusal and each delete
