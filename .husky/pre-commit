@@ -1,3 +1,15 @@
+# Migrations production has already run are append-only: a change goes in a
+# new file. Replay-only fixes (see 0010) set ALLOW_MIGRATION_EDIT=1 and say
+# why in the commit message.
+edited=$(git diff --cached --diff-filter=MDR --name-only -- supabase/migrations)
+if [ -n "$edited" ] && [ "$ALLOW_MIGRATION_EDIT" != "1" ]; then
+  echo "Refusing to commit changes to existing migrations:"
+  echo "$edited"
+  echo "Add a new migration instead, or rerun with ALLOW_MIGRATION_EDIT=1."
+  exit 1
+fi
+
 npx lint-staged
+npm run lint
 npm run typecheck
 npm run test
